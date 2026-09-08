@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { APP_VERSION } from '../constants';
 import { 
   Download, 
   Fingerprint, 
@@ -46,7 +47,7 @@ export default function Home() {
           >
             <div className="inline-flex items-center gap-2 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-4 py-2 rounded-full text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6 md:border border-blue-100 dark:border-blue-800">
               <Sparkle size={14} />
-              <span>Version 2.2.0 Major Release</span>
+              <span>Version {APP_VERSION} Major Release</span>
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 md:mb-8 leading-tight tracking-tight text-slate-900 dark:text-white">
               Take Control of Your <span className="text-blue-600">College Life.</span>
@@ -57,7 +58,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <a href="/bunkcalc.apk" className="bg-blue-600 hover:bg-blue-700 text-white px-8 md:px-10 py-4 md:py-5 rounded-2xl flex items-center justify-center gap-3 font-bold text-base md:text-lg transition-all shadow-xl shadow-blue-500/25 active:scale-95 group">
                 <Download size={24} />
-                <span>Download APK v2.2.0</span>
+                <span>Download APK v{APP_VERSION}</span>
                 <ChevronRight className="hidden sm:block group-hover:translate-x-1 transition-transform" />
               </a>
               <div className="flex items-center justify-center gap-3 px-2 text-xs md:text-sm font-semibold text-slate-500 dark:text-slate-400">
@@ -83,7 +84,7 @@ export default function Home() {
                 <div className="p-6 md:p-8 pt-10 md:pt-12">
                   <div className="flex justify-between items-center mb-6 md:mb-8">
                     <span className="text-lg md:text-xl font-black italic text-blue-600 uppercase">BunkCalc</span>
-                    <span className="text-[10px] font-black bg-blue-500/20 text-blue-500 px-2 py-0.5 rounded-full">v2.2.0</span>
+                    <span className="text-[10px] font-black bg-blue-500/20 text-blue-500 px-2 py-0.5 rounded-full">v{APP_VERSION}</span>
                   </div>
                   
                   <div className="bg-blue-600 rounded-2xl md:rounded-3xl p-4 md:p-6 mb-6 md:mb-8 text-white shadow-lg shadow-blue-600/30">
@@ -125,9 +126,9 @@ export default function Home() {
       <section id="features" className="py-16 md:py-24 px-4 md:px-6 bg-slate-50 dark:bg-slate-900/30">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 md:mb-20">
-            <h2 className="text-3xl md:text-4xl font-black mb-4 dark:text-white">What's New in Version 2.2.0</h2>
+            <h2 className="text-3xl md:text-4xl font-black mb-4 dark:text-white">What's New in Version {APP_VERSION}</h2>
             <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-              BunkCalc v2.2.0 brings Native Biometric Security, 1-Tap Attendance & Batch Marking, 10 Modular Settings Hubs, Instant Subject Filtering, and 100% Vector Icons.
+              BunkCalc v{APP_VERSION} brings Native Biometric Security, 1-Tap Attendance & Batch Marking, 10 Modular Settings Hubs, Instant Subject Filtering, and 100% Vector Icons.
             </p>
           </div>
 
@@ -197,7 +198,7 @@ export default function Home() {
           <div className="relative z-10">
             <h2 className="text-3xl md:text-5xl font-black mb-6">Designed for Excellence.</h2>
             <p className="text-lg md:text-xl opacity-90 mb-10 leading-relaxed">
-              BunkCalc v2.2.0 is the complete attendance tracking companion — secure, fast, private, and fully offline.
+              BunkCalc v{APP_VERSION} is the complete attendance tracking companion — secure, fast, private, and fully offline.
             </p>
             <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-12">
               <div className="flex items-center gap-2">
@@ -215,7 +216,7 @@ export default function Home() {
             </div>
             <a href="/bunkcalc.apk" className="inline-flex items-center gap-3 bg-white text-blue-600 px-8 md:px-10 py-4 md:py-5 rounded-2xl font-black text-lg md:text-xl hover:bg-slate-50 transition-all active:scale-95 shadow-xl w-full sm:w-auto justify-center">
               <Download size={24} />
-              <span>Get the APK v2.2.0</span>
+              <span>Get the APK v{APP_VERSION}</span>
             </a>
           </div>
         </div>

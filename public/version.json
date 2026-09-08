@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "2.2.0",
+  "versionCode": 8,
+  "versionName": "2.2.1",
   "apkUrl": "https://bunk-calc-web.vercel.app/bunkcalc.apk",
-  "changelog": "v2.2.0 Major Update: Biometric Fingerprint / Face Unlock, 10 Modular Settings Hubs with Instant Search, 1-Tap Attendance & Batch Mark All Present, Subject Search & Filter Chips, 100% Pure Vector UI, and Comprehensive Performance & Bug Fixes."
+  "changelog": "v2.2.1: Holiday & exam break class display fix on Today tab, enhanced calendar view with holiday indicators, Android widget holiday sync, and comprehensive performance optimizations."
 }
