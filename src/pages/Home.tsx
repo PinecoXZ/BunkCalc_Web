@@ -158,7 +158,6 @@ export default function Home() {
               >
                 <Download size={20} className="stroke-[3]" />
                 <span>DOWNLOAD APK (ESCAPE DEBARMENT)</span>
-                <span className="text-xs bg-slate-950 text-white py-0.5 px-2 rounded-full font-mono font-black">25 MB</span>
               </a>
 
               <a 
