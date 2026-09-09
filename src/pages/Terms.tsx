@@ -1,58 +1,150 @@
 import { APP_VERSION } from '../constants';
+import { AlertOctagon, Scale, ShieldAlert, BookOpen, CheckCircle2 } from 'lucide-react';
 
 export default function Terms() {
   return (
-    <div className="pt-32 pb-24 px-6 min-h-screen">
-      <div className="max-w-4xl mx-auto prose dark:prose-invert">
-        <h1 className="text-5xl font-black mb-8 dark:text-white uppercase italic">Terms of Service</h1>
-        <p className="text-slate-500 font-bold mb-12">Effective Date: August 29, 2026 &bull; Version {APP_VERSION}</p>
+    <div className="pt-32 pb-24 px-4 sm:px-6 min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+      <div className="max-w-4xl mx-auto">
+        
+        {/* Header Badge */}
+        <div className="inline-flex items-center gap-2 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider mb-6 border border-amber-200 dark:border-amber-800">
+          <Scale size={14} />
+          <span>Student Agreement &bull; Terms of Use</span>
+        </div>
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-black mb-4 dark:text-white uppercase tracking-tight">1. Acceptance of Terms</h2>
-          <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-            By downloading, installing, or using BunkCalc ("the App") developed by <a href="https://github.com/PinecoXZ" target="_blank" rel="noopener noreferrer" className="text-blue-600 font-bold underline">PinecoXZ</a>, you ("the User") agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you must not use the App.
-          </p>
-        </section>
+        <h1 className="text-4xl sm:text-5xl font-black mb-4 tracking-tight uppercase italic">
+          Terms of Service
+        </h1>
+        <p className="text-sm font-mono text-slate-500 dark:text-slate-400 mb-12">
+          Effective Date: September 9, 2026 &bull; Version {APP_VERSION}
+        </p>
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-black mb-4 dark:text-white uppercase tracking-tight">2. Description of Service</h2>
-          <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-            BunkCalc is a personal attendance management tool designed for university students. The App allows tracking daily class attendance with 1-tap quick actions, calculating semester-forward bunk budgets, securing the app with Biometric Fingerprint / Face ID and PIN authentication, managing 10 modular settings sub-pages, displaying lab sessions as 2-hour timetable blocks, managing cancelled class pool adjustments, and receiving local notifications. The App operates entirely offline with local-only data storage. No account creation, credentials, or internet connection is required for core functionality.
-          </p>
-        </section>
+        <div className="space-y-10 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          
+          {/* 1. Acceptance */}
+          <section className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
+            <h2 className="text-xl font-black mb-3 text-slate-900 dark:text-white uppercase tracking-tight flex items-center gap-2">
+              <span>1. Acceptance of Terms</span>
+            </h2>
+            <p>
+              By installing, downloading, browsing, or utilizing the BunkCalc mobile application or web portal developed by{' '}
+              <a href="https://github.com/PinecoXZ" target="_blank" rel="noopener noreferrer" className="text-amber-600 dark:text-amber-400 font-bold hover:underline">
+                PinecoXZ
+              </a> (&quot;the Developer&quot;, &quot;we&quot;, &quot;us&quot;), you (&quot;the User&quot;, &quot;Student&quot;) agree to be legally bound by these Terms of Service. If you do not agree to these terms, do not install or use the application.
+            </p>
+          </section>
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-black mb-4 dark:text-white uppercase tracking-tight">3. Accuracy of Calculations</h2>
-          <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-            While we endeavour to ensure mathematical accuracy in all computations, the App is provided as an <span className="font-bold text-slate-900 dark:text-white">assistive tool only</span>.
-          </p>
-          <ul className="list-disc pl-6 mt-4 space-y-2 text-slate-600 dark:text-slate-400 text-sm">
-            <li>The accuracy of results depends entirely on the accuracy of the data you provide.</li>
-            <li>BunkCalc does not verify against your institution's official systems (e.g., ERP portals).</li>
-            <li>You are solely responsible for cross-verifying your attendance with official records before making academic decisions.</li>
-          </ul>
-        </section>
+          {/* 2. Description of Service */}
+          <section>
+            <h2 className="text-xl font-black mb-4 text-slate-900 dark:text-white uppercase tracking-tight flex items-center gap-2">
+              <BookOpen size={18} />
+              <span>2. Description of Service</span>
+            </h2>
+            <p className="mb-3">
+              BunkCalc is a personal, client-side attendance estimation, timetable organization, and calendar assistant designed for university and college students. Features include:
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+              <li>Daily class attendance tracking with 1-tap quick marking, batch &quot;Mark All Present&quot;, and gesture swiping.</li>
+              <li>Safe Bunk Budget calculations, semester projections, and target threshold simulation.</li>
+              <li>Custom per-subject threshold targets, multi-period lab blocks, and holiday break management.</li>
+              <li>Local biometric fingerprint / PIN lock security to safeguard your daily journal on your hardware.</li>
+              <li>Optional Meme Roast notification mode and satirical celebration reactions.</li>
+              <li>Client-side &quot;Semester Attendance Wrapped&quot; card creation for personal record and social sharing.</li>
+            </ul>
+          </section>
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-black mb-4 dark:text-white uppercase tracking-tight">4. Disclaimer of Warranties</h2>
-          <p className="text-slate-600 dark:text-slate-400 leading-relaxed uppercase font-bold text-sm">
-            THE APP IS PROVIDED ON AN "AS IS" BASIS WITHOUT WARRANTIES OF ANY KIND. WE DO NOT WARRANT THAT THE APP WILL BE UNINTERRUPTED OR ERROR-FREE.
-          </p>
-        </section>
+          {/* 3. CRITICAL ACADEMIC DISCLAIMER */}
+          <section className="p-6 rounded-2xl bg-red-50 dark:bg-red-950/30 border-2 border-red-300 dark:border-red-900/60">
+            <h2 className="text-xl font-black mb-3 text-red-700 dark:text-red-400 uppercase tracking-tight flex items-center gap-2">
+              <AlertOctagon size={20} />
+              <span>3. Academic Responsibility &amp; Debarment Disclaimer</span>
+            </h2>
+            <p className="font-bold text-red-900 dark:text-red-200">
+              PLEASE READ CAREFULLY: BUNKCALC IS NOT AN OFFICIAL UNIVERSITY REGISTRAR OR INSTITUTIONAL ERP SYSTEM.
+            </p>
+            <div className="mt-3 space-y-2 text-xs sm:text-sm text-red-800 dark:text-red-300">
+              <p>
+                • You, as a student, remain exclusively and individually responsible for fulfilling your educational institution&apos;s statutory attendance mandates (such as 75%, 80%, or 85% guidelines enforced by your college, university, UGC, or AICTE).
+              </p>
+              <p>
+                • BunkCalc computes estimates solely based on manual user inputs and configured parameters. Discrepancies may arise from professor administrative overrides, unnotified extra classes, medical leave processing delays, faculty strike days, or university ERP calculation rules.
+              </p>
+              <p>
+                • In no circumstance shall BunkCalc or its developer be liable for any academic sanctions, exam debarments, loss of hall tickets, grade penalties, semester year-backs, or disciplinary hearings. You must always cross-check your official college portal before skipping lectures.
+              </p>
+            </div>
+          </section>
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-black mb-4 dark:text-white uppercase tracking-tight">5. Limitation of Liability</h2>
-          <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-            In no event shall BunkCalc or its developers be liable for any academic penalties, debarment, or loss of examination eligibility resulting from the use of the app. Your use of BunkCalc is entirely at your own risk.
-          </p>
-        </section>
+          {/* 4. Satirical Content & Meme Roasts Disclaimer */}
+          <section className="p-6 rounded-2xl bg-purple-50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-900/50">
+            <h2 className="text-xl font-black mb-3 text-purple-800 dark:text-purple-300 uppercase tracking-tight flex items-center gap-2">
+              <ShieldAlert size={18} />
+              <span>4. Satirical Content &amp; Meme Roast Disclaimer</span>
+            </h2>
+            <p>
+              BunkCalc includes optional humorous and satirical features, including &quot;Meme Roast Mode&quot;, student tier cards (&quot;Academic Weapon&quot;, &quot;Debarred Final Boss&quot;), and humorous status toasts.
+            </p>
+            <p className="mt-2 text-xs sm:text-sm">
+              These roasts and notices (e.g. <em>&quot;the professor is drawing a red circle around your roll number&quot;</em>) are purely hyperbolic student humor and motivational entertainment. They do not constitute official university correspondence, formal warnings, or real-world disciplinary notices. All characterizations refer strictly and generically to &quot;the professor&quot; with zero intent to identify or disparage specific faculty members.
+            </p>
+          </section>
 
-        <section className="mb-12 p-8 bg-blue-50 dark:bg-blue-900/20 rounded-3xl border border-blue-100 dark:border-blue-800 text-center">
-          <h2 className="text-xl font-black mb-2 dark:text-white">Legal Inquiries</h2>
-          <p className="text-slate-600 dark:text-slate-400">
-            Reach out to <a href="mailto:legal@bunkcalc.app" className="text-blue-600 font-bold">legal@bunkcalc.app</a>
-          </p>
-        </section>
+          {/* 5. Disclaimer of Warranties */}
+          <section>
+            <h2 className="text-xl font-black mb-3 text-slate-900 dark:text-white uppercase tracking-tight">
+              5. Disclaimer of Warranties (&quot;AS IS&quot;)
+            </h2>
+            <p className="uppercase text-xs font-mono font-bold leading-relaxed text-slate-700 dark:text-slate-300">
+              THE APPLICATION IS PROVIDED ON AN &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; BASIS WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. WE DO NOT WARRANT THAT THE CALCULATIONS WILL BE 100% UNINTERRUPTED, BUG-FREE, OR ACCREDITED BY ANY UNIVERSITY.
+            </p>
+          </section>
+
+          {/* 6. Limitation of Liability */}
+          <section>
+            <h2 className="text-xl font-black mb-3 text-slate-900 dark:text-white uppercase tracking-tight">
+              6. Limitation of Liability
+            </h2>
+            <p>
+              To the absolute maximum extent permitted under applicable law, in no event shall PinecoXZ, BunkCalc, or project contributors be held liable for any direct, indirect, incidental, punitive, or consequential damages resulting from lost attendance data, missed class notifications, device failures, or institutional penalties.
+            </p>
+          </section>
+
+          {/* 7. User Responsibilities */}
+          <section>
+            <h2 className="text-xl font-black mb-3 text-slate-900 dark:text-white uppercase tracking-tight flex items-center gap-2">
+              <CheckCircle2 size={18} />
+              <span>7. User Conduct &amp; Responsibilities</span>
+            </h2>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+              <li>Input accurate class timings and calendar dates to ensure reliable mathematical modeling.</li>
+              <li>Periodically export backups (JSON) using Settings &gt; Data Management to prevent data loss upon clearing cache or upgrading phones.</li>
+              <li>Respect institutional honor codes and academic integrity policies.</li>
+              <li>Do not attempt to reverse engineer or repackage malicious clones of the application.</li>
+            </ul>
+          </section>
+
+          {/* 8. Governing Law */}
+          <section>
+            <h2 className="text-xl font-black mb-3 text-slate-900 dark:text-white uppercase tracking-tight">
+              8. Governing Law &amp; Jurisdiction
+            </h2>
+            <p className="text-xs sm:text-sm">
+              These Terms shall be governed by and construed in accordance with the laws of India. Any legal disputes arising out of the application shall be subject to the exclusive jurisdiction of the courts located in Bhubaneswar, Odisha, India.
+            </p>
+          </section>
+
+          {/* 9. Contact */}
+          <section className="p-6 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-center">
+            <h3 className="text-lg font-black text-slate-900 dark:text-white uppercase mb-2">Legal &amp; Policy Contacts</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
+              For administrative inquiries, formal questions, or compliance notices, please contact:
+            </p>
+            <a href="mailto:support@bunkcalc.app" className="inline-block text-xs font-mono font-bold text-amber-600 dark:text-amber-400 hover:underline">
+              support@bunkcalc.app
+            </a>
+          </section>
+
+        </div>
       </div>
     </div>
   );
