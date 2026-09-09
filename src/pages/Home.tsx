@@ -673,7 +673,7 @@ export default function Home() {
                 className="w-full sm:w-auto bg-slate-950 hover:bg-slate-900 active:translate-x-1 active:translate-y-1 text-white px-8 py-4 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-3 transition-all border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]"
               >
                 <Download size={20} className="stroke-[3]" />
-                <span>GET BUNKCALC APK (51 MB)</span>
+                <span>GET BUNKCALC APK (33 MB)</span>
               </a>
             </div>
 
