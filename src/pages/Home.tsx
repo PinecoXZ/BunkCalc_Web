@@ -501,12 +501,22 @@ export default function Home() {
             </div>
 
             <div className="bg-amber-50/60 dark:bg-slate-900 p-7 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-purple-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
-                🦹
+              <div className="w-12 h-12 rounded-2xl bg-indigo-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
+                🎨
               </div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">Front-Bencher Timetable Heist</h3>
+              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">Neumorphic Soft UI 2.0</h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                Why should 60 students type the timetable? Let that one nerd in row 1 enter the schedule once. Scan their QR code and steal their work in 2 seconds.
+                Tactile dual-shadow physical design with custom Light &amp; Dark themes, sunken input wells, and zero-latency instant tab navigation.
+              </p>
+            </div>
+
+            <div className="bg-amber-50/60 dark:bg-slate-900 p-7 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-purple-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
+                🛡️
+              </div>
+              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">100% Offline &amp; Private</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                No account creation, no invasive tracking, and zero servers between you and your attendance. Everything lives exclusively on your local device.
               </p>
             </div>
 
@@ -521,16 +531,6 @@ export default function Home() {
             </div>
 
             <div className="bg-amber-50/60 dark:bg-slate-900 p-7 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
-                🎉
-              </div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">Mass Bunk &amp; Holiday Freeze</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                College fests, sudden campus holidays, or collective mass bunks. Freeze calculations on those dates so the math doesn&apos;t penalize you.
-              </p>
-            </div>
-
-            <div className="bg-amber-50/60 dark:bg-slate-900 p-7 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
               <div className="w-12 h-12 rounded-2xl bg-cyan-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
                 🏥
               </div>
@@ -541,12 +541,12 @@ export default function Home() {
             </div>
 
             <div className="bg-amber-50/60 dark:bg-slate-900 p-7 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-orange-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
-                📄
+              <div className="w-12 h-12 rounded-2xl bg-emerald-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
+                🎉
               </div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">Dean-Proof PDF Receipts</h3>
+              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">Mass Bunk &amp; Holiday Freeze</h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                When the department claims you only attended 40%, whip out your timestamped PDF export with day-by-day logs and defend your degree.
+                College fests, sudden campus holidays, or collective mass bunks. Freeze calculations on those dates so the math doesn&apos;t penalize you.
               </p>
             </div>
 
@@ -583,7 +583,7 @@ export default function Home() {
             <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <div className="text-amber-500 font-mono text-sm mb-3">★★★★★</div>
               <p className="text-sm text-slate-700 dark:text-slate-300 font-medium mb-4 italic">
-                &quot;The QR timetable sync is peak laziness. One nerd in our class did the whole timetable and 80 of us scanned it in 30 seconds.&quot;
+                &quot;BunkCalc saved me from a debar list in 4th sem. Knowing exactly how many classes I can safely skip gives elite peace of mind.&quot;
               </p>
               <div className="font-mono text-xs font-black text-slate-950 dark:text-slate-200">
                 — Canteen Regular, Computer Science
@@ -663,7 +663,7 @@ export default function Home() {
             </h2>
 
             <p className="text-slate-900 text-base sm:text-lg max-w-xl mx-auto mb-8 leading-relaxed font-bold">
-              Download the APK, steal your friend&apos;s timetable via QR code, and never do desperate mental math in bed ever again.
+              Download the APK, track your classes, and never do desperate mental math in bed ever again.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
@@ -672,7 +672,7 @@ export default function Home() {
                 className="w-full sm:w-auto bg-slate-950 hover:bg-slate-900 active:translate-x-1 active:translate-y-1 text-white px-8 py-4 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-3 transition-all border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]"
               >
                 <Download size={20} className="stroke-[3]" />
-                <span>GET BUNKCALC APK (33 MB)</span>
+                <span>GET BUNKCALC APK (8 MB)</span>
               </a>
             </div>
 

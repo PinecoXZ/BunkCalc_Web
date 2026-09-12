@@ -59,7 +59,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="/#features" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
-                  🦹 Front-Bencher QR Heist
+                  🛌 Bedside Decision Engine
                 </a>
               </li>
               <li>

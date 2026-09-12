@@ -4,15 +4,13 @@
 
 ### _The official product website for BunkCalc._
 
-[![Version](https://img.shields.io/badge/version-2.2.1-blue?style=for-the-badge)](https://github.com/PinecoXZ/BunkCalc_Web)
-[![Version](https://img.shields.io/badge/version-2.2.2-blue?style=for-the-badge)](https://github.com/PinecoXZ/BunkCalc_Web)
+[![Version](https://img.shields.io/badge/version-2.2.3-blue?style=for-the-badge)](https://github.com/PinecoXZ/BunkCalc_Web)
 [![React](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
 [![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-A **modern, responsive, and secure** marketing website that lets students learn about BunkCalc v2.2.1 and download the Android APK directly.
-A **modern, responsive, and secure** marketing website that lets students learn about BunkCalc v2.2.2 and download the Android APK directly.
+A **modern, responsive, and secure** marketing website that lets students learn about BunkCalc v2.2.3 and download the Android APK directly.
 
 ---
 
@@ -22,34 +20,26 @@ A **modern, responsive, and secure** marketing website that lets students learn 
 
 | Page | Route | Description |
 |---|---|---|
-| 🏠 **Home** | `/` | Hero section, v2.2.1 feature showcase, phone mockup, and direct download CTA |
-| 🏠 **Home** | `/` | Hero section, v2.2.2 feature showcase, phone mockup, and direct download CTA |
-| 🛟 **Support** | `/support` | Setup guide and frequently asked questions |
-| 🔏 **Privacy** | `/privacy` | Full privacy policy detailing the zero-collection and on-device biometric architecture |
-| 📜 **Terms** | `/terms` | Terms of service |
+| 🏠 **Home** | `/` | Hero section, interactive Panic Calculator, v2.2.3 features showcase, and direct APK download |
+| 🛟 **Support** | `/support` | Sideloading installation guide and frequently asked questions |
+| 🔏 **Privacy** | `/privacy` | Full privacy policy detailing the zero-collection, offline-first biometric architecture |
+| 📜 **Terms** | `/terms` | Student agreement and academic responsibility terms of service |
 
 ---
 
 ## 🎯 Highlights
 
-- **🎨 Premium Design** — Dark mode support, glassmorphism navbar, smooth Framer Motion animations, and a phone mockup hero section
-- **📱 Mobile-First** — Fully responsive from 320px phones to wide desktop displays
-- **⚡ Lightning Fast** — Static site with <2KB HTML, ~32KB CSS, ~389KB JS (gzipped: ~123KB total)
-- **🔒 Security Hardened** — Strict Content Security Policy, no external scripts, no tracking
-- **📦 Direct APK Download** — The APK is served directly from `/bunkcalc.apk` — no app store needed
-- **🧭 SPA Navigation** — React Router with smooth scroll-to-hash support and scroll restoration
-- **Hero Phone Mockup**: Interactive, responsive CSS-based Android phone mockup showcasing the live app UI.
-- **Biometric Security Spotlight**: Visual cards explaining the hardware-level Fingerprint & PIN security architecture.
-- **Features Showcase**: 9 modular feature cards highlighting quick marking, QR timetable sharing, weekly strategy, holiday management, and export options.
-- **Version Badges**: Live dynamic badges showing `v2.2.2` release status with smooth animations.
-- **Direct APK Download**: One-click download of the signed Android APK (`/bunkcalc.apk`) with security verification badges.
-- **Theme Support**: Seamless light, dark, and OLED-friendly design matching the mobile app's look and feel.
-- **Full Responsive Layout**: Mobile-first design that looks stunning on phones, tablets, and wide monitors.
+- **🎨 Neumorphic Soft UI 2.0** — Tactile extrusion styling, subtle dual shadows, and polished Light/Dark mode themes matching the mobile client
+- **📱 Mobile-First & Responsive** — Pixel-perfect layouts adapted from 320px phones to ultrawide desktop monitors
+- **⚡ Ultra Fast & Lightweight** — Static build powered by Vite 8 with optimized asset bundles and sub-second loading
+- **🔒 Security Hardened** — Strict Content Security Policy (CSP), zero third-party telemetry, no analytics cookies, no tracking scripts
+- **📦 Direct APK Distribution** — Direct downloads of signed Android releases (`/bunkcalc.apk`) with live version sync
+- **🧭 Client-Side Routing** — React Router 7 with smooth anchor scrolling and instant page transitions
+- **🧮 Interactive Panic Calculator** — Real-time bunk margin simulation directly in the browser
 
 ---
 
 ## 🏗️ Tech Stack
-## 🏗️ Architecture
 
 ```
 Framework      React 19 + TypeScript 6
@@ -68,135 +58,95 @@ Build          Vite 8
 landing-page-pro/
 ├── public/                     # Static assets
 │   ├── bunkcalc.apk            # Downloadable Android APK
-│   ├── version.json            # v2.2.1 OTA update definition
-│   ├── version.json            # v2.2.2 OTA update definition
+│   ├── version.json            # v2.2.3 OTA update definition
 │   ├── favicon.png             # 32×32 favicon (BunkCalc logo)
 │   ├── icon-192.png            # PWA icon
-│   ├── icon-512.png            # Large icon
+│   ├── icon-512.png            # High-res icon
 │   └── apple-touch-icon.png    # iOS Safari home screen icon
 ├── src/
 │   ├── components/             # Shared UI components
 │   │   ├── Navbar.tsx             # Fixed glassmorphism navigation bar
-│   │   └── Footer.tsx             # 4-column footer with links
+│   │   ├── Footer.tsx             # Multi-column footer with links
+│   │   └── GithubIcon.tsx         # Vector GitHub brand icon
 │   ├── pages/                  # Route-level page components
-│   │   ├── Home.tsx               # Hero + v2.2.1 features grid + banner CTA
-│   │   ├── Home.tsx               # Hero + v2.2.2 features grid + banner CTA
+│   │   ├── Home.tsx               # Hero + interactive calculator + features grid + CTA
 │   │   ├── Support.tsx            # Setup guide + FAQ
-│   │   ├── Privacy.tsx            # Privacy policy (v2.2.1)
-│   │   └── Terms.tsx              # Terms of service (v2.2.1)
-│   │   ├── Privacy.tsx            # Privacy policy (v2.2.2)
-│   │   └── Terms.tsx              # Terms of service (v2.2.2)
-│   ├── assets/                 # Bundled assets
-│   │   └── hero.png               # Hero section image
-│   ├── App.tsx                 # Root layout + router
-│   ├── App.css                 # App-level styles
+│   │   ├── Privacy.tsx            # Privacy policy (v2.2.3)
+│   │   └── Terms.tsx              # Terms of service (v2.2.3)
+│   ├── constants.ts            # Single source of truth for APP_VERSION
+│   ├── App.tsx                 # Root layout + router setup
 │   ├── main.tsx                # React entry point
 │   └── index.css               # Tailwind imports + global styles
-├── index.html                  # HTML entry (with CSP + favicons)
-├── package.json
-├── tsconfig.json
-├── tsconfig.app.json
-├── tsconfig.node.json
-├── vite.config.ts
-├── eslint.config.js
-└── .gitignore
-├── package.json                # Dependencies + build scripts
+├── index.html                  # HTML entry (with strict CSP + favicons)
+├── package.json                # Dependencies + build scripts (v2.2.3)
 ├── tsconfig.json               # TypeScript configuration
-└── vite.config.ts              # Vite bundler config
+├── vite.config.ts              # Vite bundler config
+└── eslint.config.js
 ```
 
 ---
 
-## 🚀 Getting Started
 ## 🚀 Quick Start
 
 ### Prerequisites
 
-- **Node.js** ≥ 20
-- **npm** ≥ 10
-- **Node.js**: `v18+` (recommended: `v20+`)
-- **npm**: `v9+`
+- **Node.js**: `v20+`
+- **npm**: `v10+`
 
 ### Installation
 
 ```bash
 # 1. Clone the repository
-git clone <repo-url>
-cd landing-page-pro
-# Clone the repository
 git clone https://github.com/PinecoXZ/BunkCalc_Web.git
 cd BunkCalc_Web
 
 # 2. Install dependencies
-# Install dependencies
 npm install
 
 # 3. Start the dev server
-# Start the development server
 npm run dev
 ```
 
-The site will be available at `http://localhost:5173`.
 The site will be running at `http://localhost:5173`.
 
 ### Production Build
 
 ```bash
-# Build for production
 # Typecheck and bundle for production
 npm run build
 
-# Preview the production build
 # Preview the production build locally
 npm run preview
 ```
 
+The output bundle is generated in `dist/`, ready for zero-config deployment to Vercel, Netlify, or Cloudflare Pages.
+
 ---
-The output bundle is generated in the `dist/` directory, ready for deployment to any static host (Vercel, Netlify, Cloudflare Pages, GitHub Pages).
 
-## 🔒 Security
+## 🛡️ Security & Privacy
 
-Even as a static marketing page, security best practices are enforced:
+Even as a static marketing website, security best practices are strictly enforced:
 
 | Layer | Implementation |
 |---|---|
-| **Content Security Policy** | Strict CSP `<meta>` tag — only self-hosted scripts, styles, and assets are allowed |
-| **Referrer Policy** | `no-referrer-when-downgrade` prevents leaking sensitive headers |
-| **No External Scripts** | Zero third-party analytics, tracking pixels, or ad networks |
-| **No User Input** | The site has no forms, text fields, or API endpoints — zero injection surface |
-| **No Secrets** | The site is fully static with no backend, API keys, or tokens |
-| **Git Hygiene** | `.gitignore` blocks `.env` files, OS junk (`Thumbs.db`, `.DS_Store`), and build artifacts |
+| **Content Security Policy** | Strict CSP `<meta>` tag — only self-hosted scripts, styles, and assets are permitted |
+| **Referrer Policy** | `no-referrer-when-downgrade` prevents leaking origin data |
+| **Zero Trackers** | No Google Analytics, no Facebook Pixel, no telemetry scripts |
+| **No User Input / Forms** | No forms or external API endpoints — zero injection attack surface |
+| **Zero Secrets** | 100% static client-side bundle with no backend dependencies or API keys |
 
 ---
 
-## 📋 Scripts
-## 🛡️ Security & Performance
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start Vite dev server with HMR |
-| `npm run build` | TypeScript check + production build |
-| `npm run lint` | Run ESLint across the codebase |
-| `npm run preview` | Preview the production build locally |
-- **Zero External Trackers**: No Google Analytics, no Facebook Pixel, no third-party telemetry scripts.
-- **Content Security Policy (CSP)**: Strict headers protecting against XSS and unauthorized script injection.
-- **Pure Vector UI**: All icons are loaded from `lucide-react` (zero heavy raster assets, instant loading).
-- **Sub-Second Load Times**: Powered by Vite 8 with code-splitting and asset compression.
-
----
-
-## 🔗 Relationship to BunkCalc App
 ## 📱 Relation to Mobile App
 
-This landing page is the **public-facing website** for the [BunkCalc mobile app].
+This landing page is the **public-facing web presence** for the BunkCalc mobile application:
 
-| Concern | Landing Page | Mobile App |
+| Concern | Landing Page (`landing-page-pro`) | Mobile App (`BunkCalc1`) |
 |---|---|---|
-| **Purpose** | Marketing + APK download | The actual attendance tracker |
-| **Platform** | Web (any browser) | Android (Capacitor) |
-| **Data** | None — fully static | Local-only (Preferences API) |
-| **Version** | `2.2.1` | `2.2.1` |
-| **Version** | `2.2.2` | `2.2.2` |
+| **Purpose** | Marketing + direct APK distribution | Attendance tracking & bunk prediction |
+| **Platform** | Web (Vite + React SPA) | Android (Capacitor + React SPA) |
+| **Data** | Static (no persistent state) | Local-only (Capacitor Preferences) |
+| **Current Release** | `v2.2.3` | `v2.2.3` (versionCode 10) |
 
 ---
 
@@ -210,7 +160,6 @@ This project is **private** and not open-source. All rights reserved.
 
 **The front door to BunkCalc — designed to impress, built to convert.**
 
-`v2.2.1` · Developed by [PinecoXZ](https://github.com/PinecoXZ)
-`v2.2.2` · Developed by [PinecoXZ](https://github.com/PinecoXZ)
+`v2.2.3` · Developed by [PinecoXZ](https://github.com/PinecoXZ)
 
 </div>
