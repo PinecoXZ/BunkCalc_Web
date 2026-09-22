@@ -1,3 +1,3 @@
 /** Single source of truth for the current BunkCalc version shown on the landing page. */
-export const APP_VERSION = '2.2.4';
+export const APP_VERSION = '2.2.5';
 
