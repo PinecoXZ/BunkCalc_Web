@@ -4,13 +4,13 @@
 
 ### _The official product website for BunkCalc._
 
-[![Version](https://img.shields.io/badge/version-2.2.5-blue?style=for-the-badge)](https://github.com/PinecoXZ/BunkCalc_Web)
+[![Version](https://img.shields.io/badge/version-2.2.6-blue?style=for-the-badge)](https://github.com/PinecoXZ/BunkCalc_Web)
 [![React](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
 [![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-A **modern, responsive, and secure** marketing website that lets students learn about BunkCalc v2.2.5 and download the Android APK directly.
+A **modern, responsive, and secure** marketing website that lets students learn about BunkCalc v2.2.6 and download the Android APK directly.
 
 ---
 
@@ -20,7 +20,7 @@ A **modern, responsive, and secure** marketing website that lets students learn 
 
 | Page | Route | Description |
 |---|---|---|
-| 🏠 **Home** | `/` | Hero section, interactive Panic Calculator, v2.2.5 features showcase, and direct APK download |
+| 🏠 **Home** | `/` | Hero section, interactive Panic Calculator, v2.2.6 features showcase, and direct APK download |
 | 🛟 **Support** | `/support` | Sideloading installation guide and frequently asked questions |
 | 🔏 **Privacy** | `/privacy` | Full privacy policy detailing the zero-collection, offline-first biometric architecture |
 | 📜 **Terms** | `/terms` | Student agreement and academic responsibility terms of service |
@@ -58,7 +58,7 @@ Build          Vite 8
 landing-page-pro/
 ├── public/                     # Static assets
 │   ├── bunkcalc.apk            # Downloadable Android APK
-│   ├── version.json            # v2.2.5 OTA update definition
+│   ├── version.json            # v2.2.6 OTA update definition
 │   ├── favicon.png             # 32×32 favicon (BunkCalc logo)
 │   ├── icon-192.png            # PWA icon
 │   ├── icon-512.png            # High-res icon
@@ -71,14 +71,14 @@ landing-page-pro/
 │   ├── pages/                  # Route-level page components
 │   │   ├── Home.tsx               # Hero + interactive calculator + features grid + CTA
 │   │   ├── Support.tsx            # Setup guide + FAQ
-│   │   ├── Privacy.tsx            # Privacy policy (v2.2.5)
-│   │   └── Terms.tsx              # Terms of service (v2.2.5)
+│   │   ├── Privacy.tsx            # Privacy policy (v2.2.6)
+│   │   └── Terms.tsx              # Terms of service (v2.2.6)
 │   ├── constants.ts            # Single source of truth for APP_VERSION
 │   ├── App.tsx                 # Root layout + router setup
 │   ├── main.tsx                # React entry point
 │   └── index.css               # Tailwind imports + global styles
 ├── index.html                  # HTML entry (with strict CSP + favicons)
-├── package.json                # Dependencies + build scripts (v2.2.5)
+├── package.json                # Dependencies + build scripts (v2.2.6)
 ├── tsconfig.json               # TypeScript configuration
 ├── vite.config.ts              # Vite bundler config
 └── eslint.config.js
@@ -146,7 +146,7 @@ This landing page is the **public-facing web presence** for the BunkCalc mobile 
 | **Purpose** | Marketing + direct APK distribution | Attendance tracking & bunk prediction |
 | **Platform** | Web (Vite + React SPA) | Android (Capacitor + React SPA) |
 | **Data** | Static (no persistent state) | Local-only (Capacitor Preferences) |
-| **Current Release** | `v2.2.5` | `v2.2.5` (versionCode 12) |
+| **Current Release** | `v2.2.6` | `v2.2.6` (versionCode 13) |
 
 ---
 
@@ -160,6 +160,6 @@ This project is **private** and not open-source. All rights reserved.
 
 **The front door to BunkCalc — designed to impress, built to convert.**
 
-`v2.2.5` · Developed by [PinecoXZ](https://github.com/PinecoXZ)
+`v2.2.6` · Developed by [PinecoXZ](https://github.com/PinecoXZ)
 
 </div>
