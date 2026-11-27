@@ -1,5 +1,5 @@
 import { APP_VERSION } from '../constants';
-import { ShieldCheck, Lock, EyeOff, Sparkles, Database, FileText, Share2 } from 'lucide-react';
+import { ShieldCheck, Lock, EyeOff, Sparkles, Database, FileText, Share } from 'reicon-react';
 
 export default function Privacy() {
   return (
@@ -41,10 +41,10 @@ export default function Privacy() {
               <span>2. Our Privacy Commitment: Zero Data Collection</span>
             </h2>
             <p>
-              BunkCalc is engineered with a strict <strong className="text-slate-900 dark:text-white">local-first, zero-telemetry architecture</strong>. All attendance records, class schedules, holiday managers, past attendance adjustments, and personal target thresholds are stored exclusively in your device&apos;s sandboxed local storage (encrypted Android SharedPreferences / Capacitor Preferences).
+              BunkCalc is engineered with a strict <strong className="text-slate-900 dark:text-white">local-first, zero-telemetry architecture</strong>. All attendance records, class schedules, holiday managers, past attendance adjustments, and personal target thresholds are stored exclusively in your device&apos;s sandboxed local storage (Android SharedPreferences via Capacitor Preferences, with salted SHA-256 PIN hashing and Android Auto Backup disabled).
             </p>
             <p className="mt-3 font-semibold text-emerald-700 dark:text-emerald-400">
-              We do not operate backend servers, user accounts, cloud tracking databases, or behavioral telemetry systems. Your data never leaves your device.
+              We do not operate backend servers, user accounts, cloud tracking databases, or behavioral telemetry systems. Your attendance data never leaves your device. Optional app-update checks fetch public release metadata from GitHub/Vercel and can be turned off in Settings.
             </p>
           </section>
 
@@ -132,7 +132,7 @@ export default function Privacy() {
           {/* 6. Semester Attendance Wrapped & Share Cards */}
           <section className="p-6 rounded-2xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900/50">
             <h2 className="text-xl font-black mb-3 text-blue-800 dark:text-blue-300 uppercase tracking-tight flex items-center gap-2">
-              <Share2 size={18} />
+              <Share size={18} />
               <span>6. Attendance Wrapped &amp; Share Card Processing</span>
             </h2>
             <p>

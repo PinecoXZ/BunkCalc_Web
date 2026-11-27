@@ -29,7 +29,7 @@ A **modern, responsive, and secure** marketing website that lets students learn 
 
 ## 🎯 Highlights
 
-- **🎨 Neumorphic Soft UI 2.0** — Tactile extrusion styling, subtle dual shadows, and polished Light/Dark mode themes matching the mobile client
+- **🎨 Neo-Brutalist Visual Identity** — Bold high-contrast borders, offset shadows, amber accents, and Light/Dark mode themes
 - **📱 Mobile-First & Responsive** — Pixel-perfect layouts adapted from 320px phones to ultrawide desktop monitors
 - **⚡ Ultra Fast & Lightweight** — Static build powered by Vite 8 with optimized asset bundles and sub-second loading
 - **🔒 Security Hardened** — Strict Content Security Policy (CSP), zero third-party telemetry, no analytics cookies, no tracking scripts
@@ -45,7 +45,7 @@ A **modern, responsive, and secure** marketing website that lets students learn 
 Framework      React 19 + TypeScript 6
 Styling        Tailwind CSS 4 (Vite plugin)
 Animations     Framer Motion 12
-Icons          Lucide React
+Icons          Reicon React
 Routing        React Router DOM 7
 Build          Vite 8
 ```
@@ -91,7 +91,7 @@ landing-page-pro/
 ### Prerequisites
 
 - **Node.js**: `v20+`
-- **npm**: `v10+`
+- **pnpm**: `v10+`
 
 ### Installation
 
@@ -101,10 +101,10 @@ git clone https://github.com/PinecoXZ/BunkCalc_Web.git
 cd BunkCalc_Web
 
 # 2. Install dependencies
-npm install
+pnpm install
 
 # 3. Start the dev server
-npm run dev
+pnpm dev
 ```
 
 The site will be running at `http://localhost:5173`.
@@ -113,10 +113,13 @@ The site will be running at `http://localhost:5173`.
 
 ```bash
 # Typecheck and bundle for production
-npm run build
+pnpm build
+
+# Run unit tests
+pnpm test
 
 # Preview the production build locally
-npm run preview
+pnpm preview
 ```
 
 The output bundle is generated in `dist/`, ready for zero-config deployment to Vercel, Netlify, or Cloudflare Pages.
@@ -132,7 +135,7 @@ Even as a static marketing website, security best practices are strictly enforce
 | **Content Security Policy** | Strict CSP `<meta>` tag — only self-hosted scripts, styles, and assets are permitted |
 | **Referrer Policy** | `no-referrer-when-downgrade` prevents leaking origin data |
 | **Zero Trackers** | No Google Analytics, no Facebook Pixel, no telemetry scripts |
-| **No User Input / Forms** | No forms or external API endpoints — zero injection attack surface |
+| **Client-Side Calculator Only** | No backend forms or external API endpoints — all interactive simulations run locally in the browser |
 | **Zero Secrets** | 100% static client-side bundle with no backend dependencies or API keys |
 
 ---

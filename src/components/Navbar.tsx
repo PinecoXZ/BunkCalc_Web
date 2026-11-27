@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Download, Menu, X, Sun, Moon } from 'lucide-react';
+import { Download, Menu, X, Sun, Moon } from 'reicon-react';
 import { GithubIcon } from './GithubIcon';
 import { APP_VERSION } from '../constants';
 
@@ -104,9 +104,10 @@ export default function Navbar() {
 
           <a 
             href="/bunkcalc.apk" 
+            download="BunkCalc.apk"
             className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
           >
-            <Download size={14} className="stroke-[2.5]" />
+            <Download size={14} strokeWidth={2.2} />
             <span>Download APK</span>
           </a>
         </div>
@@ -189,6 +190,7 @@ export default function Navbar() {
 
           <a 
             href="/bunkcalc.apk" 
+            download="BunkCalc.apk"
             className="w-full bg-amber-400 text-slate-950 py-2.5 rounded-xl font-black text-xs flex items-center justify-center gap-2 shadow-sm mt-1"
           >
             <Download size={15} />

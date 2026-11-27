@@ -1,11 +1,12 @@
 import { useState, useMemo } from 'react';
 import { APP_VERSION } from '../constants';
-import { 
-  Download, 
-  Calculator, 
-  ChevronDown, 
-  Flame 
-} from 'lucide-react';
+import { evaluateAttendance } from '../lib/attendanceMath';
+import {
+  Download,
+  Calculator,
+  ChevronDown,
+  Flame,
+} from 'reicon-react';
 
 export default function Home() {
   // --- HERO SIMULATOR STATE ---
@@ -14,36 +15,33 @@ export default function Home() {
   const heroTarget = 75;
 
   const heroStats = useMemo(() => {
-    const currentPct = heroTotal > 0 ? (heroAttended / heroTotal) * 100 : 0;
-    const targetRatio = heroTarget / 100;
-    
-    if (currentPct >= heroTarget) {
-      const safeBunks = Math.floor((heroAttended - targetRatio * heroTotal) / targetRatio);
+    const evalResult = evaluateAttendance(heroAttended, heroTotal, heroTarget);
+    if (evalResult.isSafe) {
+      const safeBunks = evalResult.bunks;
       return {
-        pct: currentPct.toFixed(1),
+        pct: evalResult.pct,
         isSafe: true,
-        bunks: Math.max(0, safeBunks),
+        bunks: safeBunks,
         needed: 0,
         memeTier: safeBunks > 1 ? "🗿 GIGACHAD TIER" : "😬 WALKING ON FLOSS",
         memeBadgeColor: safeBunks > 1 ? "bg-emerald-400 text-slate-950" : "bg-amber-400 text-slate-950",
-        verdict: safeBunks > 1 
+        verdict: safeBunks > 1
           ? `👑 You have ${safeBunks} bunks in the bank! Turn off your 8 AM alarm and sleep like royalty.`
           : safeBunks === 1
           ? `⚠️ Exactly 1 bunk left! Don't waste it on a lecture where the professor takes surprise roll calls.`
           : `💀 0 bunks left! If you sneeze outside the department, your hall ticket is canceled.`
       };
-    } else {
-      const needed = Math.ceil((targetRatio * heroTotal - heroAttended) / (1 - targetRatio));
-      return {
-        pct: currentPct.toFixed(1),
-        isSafe: false,
-        bunks: 0,
-        needed: Math.max(1, needed),
-        memeTier: "🚨 MEDICAL CERTIFICATE TIER",
-        memeBadgeColor: "bg-rose-500 text-white animate-pulse",
-        verdict: `💀 BRO YOU ARE COOKED. You need to attend the next ${needed} classes consecutively. Sit in row 1, nod at everything, and laugh at the professor's terrible jokes.`
-      };
     }
+
+    return {
+      pct: evalResult.pct,
+      isSafe: false,
+      bunks: 0,
+      needed: evalResult.needed,
+      memeTier: "🚨 MEDICAL CERTIFICATE TIER",
+      memeBadgeColor: "bg-rose-500 text-white animate-pulse",
+      verdict: `💀 BRO YOU ARE COOKED. You need to attend the next ${evalResult.needed} classes consecutively. Sit in row 1, nod at everything, and laugh at the professor's terrible jokes.`
+    };
   }, [heroAttended, heroTotal, heroTarget]);
 
   // --- PANIC CALCULATOR STATE ---
@@ -55,36 +53,36 @@ export default function Home() {
   const calcResult = useMemo(() => {
     const total = Math.max(1, calcTotal);
     const attended = Math.min(total, Math.max(0, calcAttended));
-    const pct = (attended / total) * 100;
-    const targetRatio = calcTarget / 100;
+    const evalResult = evaluateAttendance(attended, total, calcTarget);
+    const nextClassIfPresent = (((attended + 1) / (total + 1)) * 100).toFixed(1);
+    const nextClassIfAbsent = ((attended / (total + 1)) * 100).toFixed(1);
 
-    if (pct >= calcTarget) {
-      const safe = Math.floor((attended - targetRatio * total) / targetRatio);
+    if (evalResult.isSafe) {
+      const safe = evalResult.bunks;
       return {
-        pct: pct.toFixed(1),
+        pct: evalResult.pct,
         isSafe: true,
-        margin: Math.max(0, safe),
+        margin: safe,
         statusTitle: safe > 1 ? "👑 CHILLIN IN CANTEEN" : "⚠️ LIVING ON THE EDGE",
         statusColor: safe > 1 ? "bg-emerald-400 text-slate-950 border-2 border-slate-900" : "bg-amber-400 text-slate-950 border-2 border-slate-900",
-        message: safe > 0 
+        message: safe > 0
           ? `You can mathematically bunk ${safe} ${safe === 1 ? 'class' : 'classes'}. Order cutting chai and relax.`
           : `You are at exactly ${calcTarget}%. If you step out of class to answer a call, you are debarred.`,
-        nextClassIfPresent: (((attended + 1) / (total + 1)) * 100).toFixed(1),
-        nextClassIfAbsent: ((attended / (total + 1)) * 100).toFixed(1)
-      };
-    } else {
-      const needed = Math.ceil((targetRatio * total - attended) / (1 - targetRatio));
-      return {
-        pct: pct.toFixed(1),
-        isSafe: false,
-        margin: Math.max(1, needed),
-        statusTitle: "💀 ACADEMIC CRISIS",
-        statusColor: "bg-rose-500 text-white border-2 border-slate-900",
-        message: `Short by ${(calcTarget - pct).toFixed(1)}%! Attend the next ${needed} classes in a row. No blinking, no sleeping, no canteen visits.`,
-        nextClassIfPresent: (((attended + 1) / (total + 1)) * 100).toFixed(1),
-        nextClassIfAbsent: ((attended / (total + 1)) * 100).toFixed(1)
+        nextClassIfPresent,
+        nextClassIfAbsent,
       };
     }
+
+    return {
+      pct: evalResult.pct,
+      isSafe: false,
+      margin: evalResult.needed,
+      statusTitle: "💀 ACADEMIC CRISIS",
+      statusColor: "bg-rose-500 text-white border-2 border-slate-900",
+      message: `Short by ${(calcTarget - evalResult.pctValue).toFixed(1)}%! Attend the next ${evalResult.needed} classes in a row. No blinking, no sleeping, no canteen visits.`,
+      nextClassIfPresent,
+      nextClassIfAbsent,
+    };
   }, [calcTotal, calcAttended, calcTarget]);
 
   // --- MEME FAQ STATE ---
@@ -97,7 +95,7 @@ export default function Home() {
     },
     {
       q: "Will my strict HOD or parents find out about this app?",
-      a: "Zero servers. Zero cloud database. Zero snitching. BunkCalc stores everything inside your phone's offline SQLite. Plus, the biometric lock keeps nosy roommates and parents out."
+      a: "Zero servers. Zero cloud database. Zero snitching. BunkCalc stores everything inside your phone's local device storage. Plus, the biometric and hashed PIN lock keeps nosy roommates and parents out."
     },
     {
       q: "Why download an APK instead of from the Play Store?",
@@ -105,7 +103,7 @@ export default function Home() {
     },
     {
       q: "What if the professor cancels class at the last minute?",
-      a: "Mark it as 'Cancelled'! It disappears from the math so your percentage isn't penalized for the professor's laziness. Freedom with zero damage."
+      a: "Mark it as 'Cancelled'! It shrinks your remaining semester classes pool so your percentage isn't hurt — without falsely adding free bunks to your budget."
     },
     {
       q: "What if my professor has personal beef with me?",
@@ -154,9 +152,10 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start mb-10">
               <a 
                 href="/bunkcalc.apk" 
+                download="BunkCalc.apk"
                 className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 active:translate-x-1 active:translate-y-1 text-slate-950 px-8 py-4 rounded-2xl font-black text-base flex items-center justify-center gap-3 transition-all border-2 border-slate-900 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)]"
               >
-                <Download size={20} className="stroke-[3]" />
+                <Download size={20} strokeWidth={2.5} />
                 <span>DOWNLOAD APK (ESCAPE DEBARMENT)</span>
               </a>
 
@@ -669,9 +668,10 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
               <a 
                 href="/bunkcalc.apk" 
+                download="BunkCalc.apk"
                 className="w-full sm:w-auto bg-slate-950 hover:bg-slate-900 active:translate-x-1 active:translate-y-1 text-white px-8 py-4 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-3 transition-all border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]"
               >
-                <Download size={20} className="stroke-[3]" />
+                <Download size={20} strokeWidth={2.5} />
                 <span>GET BUNKCALC APK (8 MB)</span>
               </a>
             </div>

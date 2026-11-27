@@ -1,5 +1,5 @@
 import { APP_VERSION } from '../constants';
-import { AlertOctagon, Scale, ShieldAlert, BookOpen, CheckCircle2 } from 'lucide-react';
+import { AlertTriangle, Scale2, ShieldAlert, BookOpen, CheckCircle } from 'reicon-react';
 
 export default function Terms() {
   return (
@@ -8,7 +8,7 @@ export default function Terms() {
         
         {/* Header Badge */}
         <div className="inline-flex items-center gap-2 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider mb-6 border border-amber-200 dark:border-amber-800">
-          <Scale size={14} />
+          <Scale2 size={14} />
           <span>Student Agreement &bull; Terms of Use</span>
         </div>
 
@@ -56,7 +56,7 @@ export default function Terms() {
           {/* 3. CRITICAL ACADEMIC DISCLAIMER */}
           <section className="p-6 rounded-2xl bg-red-50 dark:bg-red-950/30 border-2 border-red-300 dark:border-red-900/60">
             <h2 className="text-xl font-black mb-3 text-red-700 dark:text-red-400 uppercase tracking-tight flex items-center gap-2">
-              <AlertOctagon size={20} />
+              <AlertTriangle size={20} />
               <span>3. Academic Responsibility &amp; Debarment Disclaimer</span>
             </h2>
             <p className="font-bold text-red-900 dark:text-red-200">
@@ -112,7 +112,7 @@ export default function Terms() {
           {/* 7. User Responsibilities */}
           <section>
             <h2 className="text-xl font-black mb-3 text-slate-900 dark:text-white uppercase tracking-tight flex items-center gap-2">
-              <CheckCircle2 size={18} />
+              <CheckCircle size={18} />
               <span>7. User Conduct &amp; Responsibilities</span>
             </h2>
             <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">

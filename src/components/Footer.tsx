@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { GithubIcon } from './GithubIcon';
-import { ArrowUp, Download } from 'lucide-react';
+import { ArrowUp, Download } from 'reicon-react';
 import { APP_VERSION } from '../constants';
 
 export default function Footer() {
@@ -48,24 +48,24 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm font-semibold">
               <li>
-                <a href="/#calculator" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+                <Link to="/#calculator" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
                   🧮 Panic Calculator
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#memes" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+                <Link to="/#memes" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
                   🗿 Drake Attendance Meme
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#features" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+                <Link to="/#features" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
                   🛌 Bedside Decision Engine
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#features" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+                <Link to="/#features" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
                   🔒 Anti-Roommate Vault
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -87,7 +87,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="/bunkcalc.apk" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors flex items-center gap-1 text-amber-600 dark:text-amber-400 font-bold">
+                <a href="/bunkcalc.apk" download="BunkCalc.apk" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors flex items-center gap-1 text-amber-600 dark:text-amber-400 font-bold">
                   <Download size={14} />
                   <span>Download APK</span>
                 </a>
