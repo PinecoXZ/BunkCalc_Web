@@ -1,7 +1,7 @@
 {
   "name": "landing-page-pro",
   "private": true,
-  "version": "2.2.6",
+  "version": "2.2.7",
   "packageManager": "pnpm@10.30.3",
   "type": "module",
   "scripts": {
