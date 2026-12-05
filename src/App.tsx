@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import Support from './pages/Support';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import DownloadPage from './pages/Download';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'reicon-react';
@@ -38,6 +39,8 @@ function App() {
           <Route path="/support" element={<Support />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/download" element={<DownloadPage />} />
+          <Route path="/bunkcalc.apk" element={<DownloadPage />} />
           <Route
             path="*"
             element={

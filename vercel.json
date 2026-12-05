@@ -1,7 +1,8 @@
 {
   "rewrites": [
+    { "source": "/bunkcalc.apk", "destination": "/api/download" },
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/_vercel/(.*)", "destination": "/_vercel/$1" },
-    { "source": "/((?!api/|_vercel/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|_vercel/|bunkcalc\\.apk).*)", "destination": "/index.html" }
   ]
 }
