@@ -7,6 +7,7 @@ import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { ArrowLeft } from 'reicon-react';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -27,35 +28,43 @@ function ScrollToTop() {
 
 function App() {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#080c14] text-slate-900 dark:text-slate-100 selection:bg-blue-500/30 selection:text-blue-200">
       <Navbar />
       <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/support" element={<Support />} />
-        <Route path="/privacy" element={<Privacy />} />
-        <Route path="/terms" element={<Terms />} />
-        <Route
-          path="*"
-          element={
-            <div className="pt-36 pb-24 px-6 min-h-[70vh] flex flex-col items-center justify-center text-center">
-              <p className="text-xs font-mono font-black uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400 text-slate-950 border border-slate-900 mb-4">
-                404 • Page Not Found
-              </p>
-              <h1 className="text-4xl font-black mb-3 tracking-tight">Wrong Lecture Hall.</h1>
-              <p className="text-slate-600 dark:text-slate-400 text-sm max-w-md mb-8">
-                This route does not exist. Head back to the main BunkCalc page to calculate your safe bunks or download the APK.
-              </p>
-              <Link
-                to="/"
-                className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-6 py-3 rounded-xl text-sm border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all"
-              >
-                Back to Home
-              </Link>
-            </div>
-          }
-        />
-      </Routes>
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/support" element={<Support />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route
+            path="*"
+            element={
+              <div className="pt-36 pb-24 px-6 min-h-[75vh] flex flex-col items-center justify-center text-center relative overflow-hidden">
+                <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[28rem] h-[28rem] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+                <div className="relative z-10 max-w-md glass-panel rounded-3xl p-8">
+                  <span className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 mb-4">
+                    404 • Route Not Found
+                  </span>
+                  <h1 className="text-3xl sm:text-4xl font-black mb-3 tracking-tight text-slate-900 dark:text-white">
+                    Wrong Lecture Hall.
+                  </h1>
+                  <p className="text-slate-600 dark:text-slate-400 text-sm mb-8 leading-relaxed">
+                    This route does not exist. Head back to BunkCalc to check your safe bunk margin or download the APK.
+                  </p>
+                  <Link
+                    to="/"
+                    className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3 rounded-2xl text-sm shadow-lg shadow-blue-600/25 active:scale-[0.98] transition-all"
+                  >
+                    <ArrowLeft size={16} weight="Outline" />
+                    <span>Back to Home</span>
+                  </Link>
+                </div>
+              </div>
+            }
+          />
+        </Routes>
+      </main>
       <Footer />
     </div>
   );

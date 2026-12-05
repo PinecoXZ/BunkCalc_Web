@@ -2,16 +2,31 @@ import { useState, useMemo } from 'react';
 import { APP_VERSION } from '../constants';
 import { evaluateAttendance } from '../lib/attendanceMath';
 import {
-  Download,
+  ArrowDown,
   Calculator,
+  Calendar,
+  CheckCircle,
   ChevronDown,
+  Clock,
+  DocumentUpload,
+  Download,
+  FileText,
   Flame,
+  LockKeyhole,
+  Moon,
+  Qr,
+  Restart,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Widget,
 } from 'reicon-react';
 
 export default function Home() {
   // --- HERO SIMULATOR STATE ---
   const [heroAttended, setHeroAttended] = useState(21);
   const [heroTotal, setHeroTotal] = useState(26);
+  const [heroTab, setHeroTab] = useState<'simulator' | 'widget'>('simulator');
   const heroTarget = 75;
 
   const heroStats = useMemo(() => {
@@ -23,13 +38,17 @@ export default function Home() {
         isSafe: true,
         bunks: safeBunks,
         needed: 0,
-        memeTier: safeBunks > 1 ? "🗿 GIGACHAD TIER" : "😬 WALKING ON FLOSS",
-        memeBadgeColor: safeBunks > 1 ? "bg-emerald-400 text-slate-950" : "bg-amber-400 text-slate-950",
-        verdict: safeBunks > 1
-          ? `👑 You have ${safeBunks} bunks in the bank! Turn off your 8 AM alarm and sleep like royalty.`
-          : safeBunks === 1
-          ? `⚠️ Exactly 1 bunk left! Don't waste it on a lecture where the professor takes surprise roll calls.`
-          : `💀 0 bunks left! If you sneeze outside the department, your hall ticket is canceled.`
+        tierLabel: safeBunks > 1 ? 'SAFE BUFFER' : 'RAZOR MARGIN',
+        badgeStyle:
+          safeBunks > 1
+            ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+            : 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        verdict:
+          safeBunks > 1
+            ? `You have ${safeBunks} bunks banked. Turn off your 8:00 AM alarm with clean math on your side.`
+            : safeBunks === 1
+              ? `Exactly 1 safe skip remaining. Save it for an emergency morning—skip thoughtfully.`
+              : `0 bunks left. Sitting right on the ${heroTarget}% line—one absence drops you below threshold.`,
       };
     }
 
@@ -38,9 +57,9 @@ export default function Home() {
       isSafe: false,
       bunks: 0,
       needed: evalResult.needed,
-      memeTier: "🚨 MEDICAL CERTIFICATE TIER",
-      memeBadgeColor: "bg-rose-500 text-white animate-pulse",
-      verdict: `💀 BRO YOU ARE COOKED. You need to attend the next ${evalResult.needed} classes consecutively. Sit in row 1, nod at everything, and laugh at the professor's terrible jokes.`
+      tierLabel: 'RECOVERY MODE',
+      badgeStyle: 'bg-rose-500/20 text-rose-300 border-rose-500/35',
+      verdict: `Attend the next ${evalResult.needed} consecutive lectures to recover back to ${heroTarget}%. No guesswork.`,
     };
   }, [heroAttended, heroTotal, heroTarget]);
 
@@ -61,13 +80,19 @@ export default function Home() {
       const safe = evalResult.bunks;
       return {
         pct: evalResult.pct,
+        pctNum: evalResult.pctValue,
         isSafe: true,
         margin: safe,
-        statusTitle: safe > 1 ? "👑 CHILLIN IN CANTEEN" : "⚠️ LIVING ON THE EDGE",
-        statusColor: safe > 1 ? "bg-emerald-400 text-slate-950 border-2 border-slate-900" : "bg-amber-400 text-slate-950 border-2 border-slate-900",
-        message: safe > 0
-          ? `You can mathematically bunk ${safe} ${safe === 1 ? 'class' : 'classes'}. Order cutting chai and relax.`
-          : `You are at exactly ${calcTarget}%. If you step out of class to answer a call, you are debarred.`,
+        statusTitle: safe > 1 ? 'Safe Margin' : 'Thin Ice',
+        statusColor:
+          safe > 1
+            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25'
+            : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/25',
+        accentStroke: safe > 1 ? '#10b981' : '#f59e0b',
+        message:
+          safe > 0
+            ? `You can safely miss ${safe} ${safe === 1 ? 'lecture' : 'lectures'} and still hold ${calcTarget}%.`
+            : `Sitting at exactly ${calcTarget}%. Attend the next session to rebuild a buffer.`,
         nextClassIfPresent,
         nextClassIfAbsent,
       };
@@ -75,314 +100,407 @@ export default function Home() {
 
     return {
       pct: evalResult.pct,
+      pctNum: evalResult.pctValue,
       isSafe: false,
       margin: evalResult.needed,
-      statusTitle: "💀 ACADEMIC CRISIS",
-      statusColor: "bg-rose-500 text-white border-2 border-slate-900",
-      message: `Short by ${(calcTarget - evalResult.pctValue).toFixed(1)}%! Attend the next ${evalResult.needed} classes in a row. No blinking, no sleeping, no canteen visits.`,
+      statusTitle: 'Below Target',
+      statusColor: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/25',
+      accentStroke: '#f43f5e',
+      message: `Short by ${(calcTarget - evalResult.pctValue).toFixed(1)}%. Attend the next ${evalResult.needed} ${evalResult.needed === 1 ? 'class' : 'classes'} in a row to recover.`,
       nextClassIfPresent,
       nextClassIfAbsent,
     };
   }, [calcTotal, calcAttended, calcTarget]);
 
-  // --- MEME FAQ STATE ---
+  // --- FAQ ACCORDION ---
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const faqs = [
     {
-      q: "Will this app give proxy attendance for me?",
-      a: "We wish. Until quantum mechanics figures out Bluetooth holograms of you sleeping in seat 4B, you still have to physically drag your body to class when your bunk budget is 0."
+      q: 'Does BunkCalc ever touch my college ERP password?',
+      a: 'Never. BunkCalc is strictly offline-first and stores zero university credentials. Scan your timetable PDF/photo once or receive a classmate’s Section QR code, and everything runs locally on your phone.',
     },
     {
-      q: "Will my strict HOD or parents find out about this app?",
-      a: "Zero servers. Zero cloud database. Zero snitching. BunkCalc stores everything inside your phone's local device storage. Plus, the biometric and hashed PIN lock keeps nosy roommates and parents out."
+      q: 'How does 2-hour Lab Block tracking work?',
+      a: 'Consecutive same-day lab slots automatically merge into a single 2-hour block card (such as 14:00 – 16:00). One tap marks the entire lab session while accurately weighing it as 2 sessions in your attendance percentage.',
     },
     {
-      q: "Why download an APK instead of from the Play Store?",
-      a: "Because Google Play review takes 14 business days, and you have an attendance crisis tomorrow morning at 8:00 AM. Direct APK means zero ads, zero tracking, and instant updates."
+      q: 'How can friends copy my timetable without typing anything?',
+      a: 'Tap Share Section QR in Settings to generate an offline QR code, deep link, or .bunkcalc file. Classmates scan it with the built-in camera QR scanner in seconds with zero internet.',
     },
     {
-      q: "What if the professor cancels class at the last minute?",
-      a: "Mark it as 'Cancelled'! It shrinks your remaining semester classes pool so your percentage isn't hurt — without falsely adding free bunks to your budget."
+      q: 'What if the professor cancels a lecture last minute?',
+      a: 'Mark the slot as Cancelled. BunkCalc removes it from your active denominator so your percentage stays fair without inflating fake bunks.',
     },
     {
-      q: "What if my professor has personal beef with me?",
-      a: "Set your target to 80% or 85% for that subject in Settings. Build yourself a bulletproof buffer against personal vendettas."
+      q: 'Can nosy roommates mess up my attendance?',
+      a: 'Enable Biometric & PIN Vault in Security Settings. BunkCalc locks behind Android’s native hardware BiometricPrompt and salted PBKDF2-SHA256 PIN hashing.',
     },
     {
-      q: "Does it work in the basement physics lab with 0 bars of signal?",
-      a: "100% yes. BunkCalc doesn't need Wi-Fi or mobile data. It opens in 0.05 seconds even inside a submarine."
-    }
+      q: 'Why install the direct APK instead of waiting on Play Store?',
+      a: 'Direct APK gives you instant access to v2.3.0 with native Home Screen Widgets, zero ads, zero telemetry SDKs, and optional built-in GitHub release update checks.',
+    },
   ];
 
-  return (
-    <div className="pt-16 bg-amber-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen selection:bg-amber-400 selection:text-slate-950 transition-colors">
-      
-      {/* 1. HERO SECTION */}
-      <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 px-4 sm:px-6 overflow-hidden border-b-2 border-slate-900 dark:border-slate-800">
-        
-        {/* Playful background grid */}
-        <div className="absolute inset-0 opacity-[0.04] dark:opacity-[0.06] pointer-events-none bg-[radial-gradient(#000_1.5px,transparent_1.5px)] dark:bg-[radial-gradient(#fff_1.5px,transparent_1.5px)] [background-size:24px_24px]"></div>
+  // Gauge arc calculations (180-deg ring / circle stroke)
+  const radius = 38;
+  const circumference = 2 * Math.PI * radius;
+  const clampedPct = Math.min(100, Math.max(0, calcResult.pctNum));
+  const strokeDashoffset = circumference - (clampedPct / 100) * circumference;
 
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
-          
-          {/* Left Column: Meme Headline & Reality Check */}
+  return (
+    <div className="pt-20 relative overflow-hidden">
+      {/* Ambient Mesh Spotlight Layers */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div className="absolute -top-40 -left-32 w-[34rem] h-[34rem] rounded-full bg-blue-500/[0.09] dark:bg-blue-500/[0.14] blur-[110px]" />
+        <div className="absolute top-32 -right-32 w-[30rem] h-[30rem] rounded-full bg-cyan-500/[0.08] dark:bg-emerald-500/[0.10] blur-[110px]" />
+      </div>
+
+      {/* 1. HERO SECTION */}
+      <section className="relative z-10 pt-10 pb-20 md:pt-16 md:pb-28 px-4 sm:px-6 border-b border-slate-900/[0.06] dark:border-white/[0.06]">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            
-            {/* Funny Sticker Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wider mb-6 border-2 border-slate-900 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] rotate-[-1.5deg]">
-              <img src="/icon-192.png" alt="BunkCalc Mascot" className="w-4 h-4 object-contain" />
-              <span>75% ATTENDANCE SURVIVAL ENGINE</span>
-              <span>•</span>
-              <span className="font-mono">v{APP_VERSION}</span>
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-pill text-xs font-semibold mb-7">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="text-slate-700 dark:text-slate-200 tracking-wide">
+                75% Survival Engine
+              </span>
+              <span className="text-slate-400">•</span>
+              <span className="font-mono tabular-nums text-blue-600 dark:text-blue-400 font-bold">
+                v{APP_VERSION}
+              </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.05] mb-6">
-              Calculate if you can sleep in, <br />
-              <span className="bg-amber-400 dark:bg-amber-500 text-slate-950 px-2 py-0.5 inline-block border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rotate-[1deg] mt-1">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-[-0.03em] text-slate-900 dark:text-white leading-[1.06] mb-6">
+              Know if you can sleep in,{' '}
+              <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500 dark:from-blue-400 dark:via-cyan-300 dark:to-emerald-400 bg-clip-text text-transparent">
                 mathematically.
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8 font-medium">
-              The 75% rule is harsh. BunkCalc tells you exactly how many lectures you can ditch before the Dean summons your parents for a friendly chat. 100% offline, zero ads, zero snitching.
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+              Real-time bunk budgets, 1-tap 2-hour lab tracking, AI/PDF timetable &amp; holiday scanning, offline Section QR sharing, and native Android widgets—without a single byte leaving your phone.
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start mb-10">
-              <a 
-                href="/bunkcalc.apk" 
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-col sm:flex-row items-center gap-3.5 justify-center lg:justify-start mb-10">
+              <a
+                href="/bunkcalc.apk"
                 download="BunkCalc.apk"
-                className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 active:translate-x-1 active:translate-y-1 text-slate-950 px-8 py-4 rounded-2xl font-black text-base flex items-center justify-center gap-3 transition-all border-2 border-slate-900 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)]"
+                className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white px-7 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_28px_-6px_rgba(37,99,235,0.45)] active:scale-[0.98] transition-all"
               >
-                <Download size={20} strokeWidth={2.5} />
-                <span>DOWNLOAD APK (ESCAPE DEBARMENT)</span>
+                <Download size={19} weight="Filled" />
+                <span>Download Android APK</span>
               </a>
 
-              <a 
+              <a
                 href="#calculator"
-                className="w-full sm:w-auto border-2 border-slate-900 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-900 bg-white/70 dark:bg-slate-900/70 text-slate-900 dark:text-slate-100 px-6 py-4 rounded-2xl font-black text-base flex items-center justify-center gap-2 transition-colors shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,0.1)]"
+                className="w-full sm:w-auto glass-pill hover:bg-white dark:hover:bg-white/[0.1] text-slate-800 dark:text-slate-100 px-6 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 active:scale-[0.98] transition-all"
               >
-                <Calculator size={18} />
-                <span>Test Panic Meter ↓</span>
+                <Calculator size={18} weight="Outline" />
+                <span>Try Panic Meter</span>
+                <ArrowDown size={15} weight="Outline" className="text-slate-400" />
               </a>
             </div>
 
-            {/* Honest Meme Guarantees */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-lg mx-auto lg:mx-0 pt-4 border-t-2 border-slate-900/20 dark:border-slate-800 text-left">
-              <div className="flex items-center gap-1.5 text-xs sm:text-sm font-black text-slate-800 dark:text-slate-300">
-                <span>📶</span>
-                <span>Works with 0 signal</span>
+            {/* Trust Strip */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto lg:mx-0">
+              <div className="glass-panel rounded-2xl px-3.5 py-2.5 flex items-center justify-center lg:justify-start gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <ShieldCheck size={16} weight="Filled" className="text-emerald-500 shrink-0" />
+                <span>Zero Server Tracking</span>
               </div>
-              <div className="flex items-center gap-1.5 text-xs sm:text-sm font-black text-slate-800 dark:text-slate-300">
-                <span>🤐</span>
-                <span>Won&apos;t snitch to Dean</span>
+              <div className="glass-panel rounded-2xl px-3.5 py-2.5 flex items-center justify-center lg:justify-start gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <Qr size={16} weight="Outline" className="text-blue-500 shrink-0" />
+                <span>Offline Section QR</span>
               </div>
-              <div className="flex items-center gap-1.5 text-xs sm:text-sm font-black text-slate-800 dark:text-slate-300">
-                <span>💸</span>
-                <span>100% Free forever</span>
+              <div className="glass-panel rounded-2xl px-3.5 py-2.5 flex items-center justify-center lg:justify-start gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <Clock size={16} weight="Outline" className="text-cyan-500 shrink-0" />
+                <span>2h Lab Auto-Merge</span>
               </div>
             </div>
-
           </div>
 
-          {/* Right Column: INTERACTIVE EMERGENCY SIMULATOR */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-sm bg-slate-950 rounded-[2.5rem] p-3 border-4 border-slate-900 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_0px_rgba(251,191,36,0.3)] relative">
-              
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-4 bg-slate-900 rounded-b-xl z-20"></div>
+          {/* Right Column: Interactive Obsidian Device Showcase */}
+          <div className="lg:col-span-5 flex justify-center relative">
+            {/* Dynamic Aura Behind Phone */}
+            <div
+              className={`absolute inset-4 rounded-full blur-3xl opacity-40 transition-colors duration-500 pointer-events-none ${
+                heroStats.isSafe ? 'bg-blue-500/40' : 'bg-rose-500/40'
+              }`}
+            />
 
-              <div className="w-full bg-slate-900 rounded-[2rem] p-5 pt-7 border-2 border-slate-800 text-white font-sans overflow-hidden">
-                
-                <div className="flex justify-between items-center pb-3 border-b-2 border-slate-800 mb-4">
+            <div className="relative w-full max-w-[360px] rounded-[2.6rem] p-3 bg-gradient-to-b from-slate-800 via-slate-900 to-slate-950 border border-white/15 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.2)]">
+              {/* Top Speaker Notch */}
+              <div className="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-4 bg-black rounded-b-xl z-20 flex items-center justify-center">
+                <div className="w-8 h-1 rounded-full bg-slate-800" />
+              </div>
+
+              <div className="w-full bg-[#080c14] rounded-[2rem] p-4 pt-8 text-white overflow-hidden border border-white/[0.06]">
+                {/* App Top Bar inside Phone */}
+                <div className="flex items-center justify-between mb-4 px-1">
                   <div className="flex items-center gap-2">
-                    <img 
-                      src="/icon-192.png" 
-                      alt="BunkCalc App Logo" 
-                      className="w-7 h-7 rounded-lg object-contain bg-white/10 p-0.5 border border-white/20" 
+                    <img
+                      src="/icon-192.png"
+                      alt="BunkCalc"
+                      className="w-7 h-7 rounded-lg object-contain bg-white p-0.5 ring-1 ring-white/20"
                     />
                     <div>
-                      <span className="text-[10px] font-mono font-black tracking-wider text-amber-400 uppercase block leading-none">BunkCalc App</span>
-                      <h3 className="text-xs font-black text-white leading-tight">8:00 AM Crisis</h3>
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-400 block leading-none">
+                        BunkCalc
+                      </span>
+                      <span className="text-xs font-bold text-slate-200 leading-tight">
+                        Morning Check
+                      </span>
                     </div>
                   </div>
-                  <span className={`text-[10px] font-mono font-black px-2 py-0.5 rounded-full border border-slate-900 ${heroStats.memeBadgeColor}`}>
-                    {heroStats.memeTier}
+                  <span
+                    className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border ${heroStats.badgeStyle}`}
+                  >
+                    {heroStats.tierLabel}
                   </span>
                 </div>
 
-                {/* Simulated Subject Card */}
-                <div className="bg-slate-950 rounded-2xl p-4 border-2 border-slate-800 mb-4 shadow-inner">
-                  <div className="flex justify-between items-start mb-2">
-                    <div>
-                      <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wide">CS302 • Lab Block B</span>
-                      <h4 className="font-black text-sm text-slate-100">Operating Systems</h4>
-                    </div>
-                    <span className={`text-xs font-black px-2 py-0.5 rounded-lg font-mono border-2 border-slate-900 ${heroStats.isSafe ? 'bg-emerald-400 text-slate-950' : 'bg-rose-500 text-white'}`}>
-                      {heroStats.pct}%
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between text-xs text-slate-400 mb-2 font-mono font-bold">
-                    <span>Attended: <strong className="text-white">{heroAttended}</strong> / {heroTotal}</span>
-                    <span>75% Criteria</span>
-                  </div>
-
-                  <div className="w-full h-3 bg-slate-800 rounded-full overflow-hidden mb-3 border border-slate-700">
-                    <div 
-                      className={`h-full transition-all duration-300 ${heroStats.isSafe ? 'bg-emerald-400' : 'bg-rose-500'}`} 
-                      style={{ width: `${Math.min(100, Math.max(0, Number(heroStats.pct)))}%` }}
-                    ></div>
-                  </div>
-
-                  {/* Verdict */}
-                  <div className="p-3 rounded-xl text-xs font-bold leading-relaxed bg-slate-900 border border-slate-800 text-slate-200">
-                    {heroStats.verdict}
-                  </div>
-                </div>
-
-                {/* Interactive Taps */}
-                <div className="space-y-2">
-                  <p className="text-[11px] font-black font-mono text-amber-400">CHOOSE YOUR FATE TODAY:</p>
-                  
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      onClick={() => {
-                        setHeroAttended(prev => prev + 1);
-                        setHeroTotal(prev => prev + 1);
-                      }}
-                      className="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 py-2.5 px-3 rounded-xl text-xs font-black transition-all border-2 border-slate-900 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center gap-1"
-                    >
-                      <span>🏃 Sprint in Crocs</span>
-                    </button>
-
-                    <button
-                      onClick={() => {
-                        setHeroTotal(prev => prev + 1);
-                      }}
-                      className="bg-rose-500 hover:bg-rose-400 active:scale-95 text-white py-2.5 px-3 rounded-xl text-xs font-black transition-all border-2 border-slate-900 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center gap-1"
-                    >
-                      <span>😴 Bunk &amp; Pray</span>
-                    </button>
-                  </div>
-
+                {/* Kinetic Mode Switcher (Simulator vs Android Widget) */}
+                <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-white/[0.05] border border-white/[0.08] mb-4">
                   <button
-                    onClick={() => {
-                      setHeroAttended(21);
-                      setHeroTotal(26);
-                    }}
-                    className="w-full text-center text-[10px] text-slate-400 hover:text-white py-1 font-mono transition-colors"
+                    type="button"
+                    onClick={() => setHeroTab('simulator')}
+                    className={`py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                      heroTab === 'simulator'
+                        ? 'bg-blue-600 text-white shadow-sm'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
                   >
-                    ↺ Reset numbers
+                    Live Simulator
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHeroTab('widget')}
+                    className={`py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                      heroTab === 'widget'
+                        ? 'bg-blue-600 text-white shadow-sm'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    Home Widget
                   </button>
                 </div>
 
+                {heroTab === 'simulator' ? (
+                  <>
+                    {/* Simulated Subject Card */}
+                    <div className="rounded-2xl p-4 bg-[#0d1424] border border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] mb-3.5">
+                      <div className="flex justify-between items-start gap-2 mb-2.5">
+                        <div>
+                          <div className="flex items-center gap-1.5 mb-1">
+                            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">
+                              CS302 • 14:00–16:00
+                            </span>
+                            <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">
+                              LAB 2H
+                            </span>
+                          </div>
+                          <h3 className="font-bold text-sm text-white">
+                            Operating Systems Lab
+                          </h3>
+                        </div>
+                        <span
+                          className={`text-xs font-bold px-2.5 py-1 rounded-xl font-mono tabular-nums border ${
+                            heroStats.isSafe
+                              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                              : 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+                          }`}
+                        >
+                          {heroStats.pct}%
+                        </span>
+                      </div>
+
+                      <div className="flex justify-between text-[11px] text-slate-400 mb-2 font-mono tabular-nums">
+                        <span>
+                          Attended <strong className="text-white">{heroAttended}</strong> / {heroTotal}
+                        </span>
+                        <span>Target {heroTarget}%</span>
+                      </div>
+
+                      <div className="w-full h-2 bg-white/[0.06] rounded-full overflow-hidden mb-3">
+                        <div
+                          className={`h-full rounded-full transition-all duration-300 ${
+                            heroStats.isSafe ? 'bg-emerald-400' : 'bg-rose-500'
+                          }`}
+                          style={{
+                            width: `${Math.min(100, Math.max(0, Number(heroStats.pct)))}%`,
+                          }}
+                        />
+                      </div>
+
+                      <div className="p-3 rounded-xl text-xs leading-relaxed bg-white/[0.03] border border-white/[0.06] text-slate-300">
+                        {heroStats.verdict}
+                      </div>
+                    </div>
+
+                    {/* Interactive Decisions */}
+                    <div className="space-y-2">
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setHeroAttended((prev) => prev + 1);
+                            setHeroTotal((prev) => prev + 1);
+                          }}
+                          className="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all cursor-pointer"
+                        >
+                          <CheckCircle size={15} weight="Filled" />
+                          <span>Attend Class</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setHeroTotal((prev) => prev + 1)}
+                          className="bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.97] transition-all cursor-pointer"
+                        >
+                          <Moon size={15} weight="Outline" />
+                          <span>Skip Lecture</span>
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setHeroAttended(21);
+                          setHeroTotal(26);
+                        }}
+                        className="w-full inline-flex items-center justify-center gap-1.5 text-[11px] text-slate-400 hover:text-white py-1.5 font-mono transition-colors cursor-pointer"
+                      >
+                        <Restart size={12} weight="Outline" />
+                        <span>Reset numbers</span>
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <div className="space-y-3 py-1">
+                    {/* Native Android Widget Preview 1: Summary Widget */}
+                    <div className="rounded-2xl p-4 bg-gradient-to-br from-[#0f172a] to-[#0b1220] border border-white/10 shadow-inner">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+                          Overall Standing
+                        </span>
+                        <span className="text-[10px] font-mono font-bold text-blue-400">
+                          4×2 WIDGET
+                        </span>
+                      </div>
+                      <div className="flex items-end justify-between">
+                        <div>
+                          <div className="text-3xl font-black font-mono tabular-nums text-white">
+                            {heroStats.pct}%
+                          </div>
+                          <div className="text-[11px] text-slate-400 font-medium mt-0.5">
+                            {heroStats.isSafe
+                              ? `${heroStats.bunks} safe skips available`
+                              : `Attend ${heroStats.needed} next classes`}
+                          </div>
+                        </div>
+                        <span
+                          className={`text-[10px] font-mono font-bold px-2.5 py-1 rounded-full border ${
+                            heroStats.isSafe
+                              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                              : 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+                          }`}
+                        >
+                          {heroStats.isSafe ? 'ON TRACK' : 'AT RISK'}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Native Android Widget Preview 2: Next Class Widget */}
+                    <div className="rounded-2xl p-4 bg-[#0d1424] border border-white/10">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-blue-400">
+                          Up Next • Today
+                        </span>
+                        <span className="text-[10px] font-mono tabular-nums text-slate-400">
+                          14:00 – 16:00
+                        </span>
+                      </div>
+                      <p className="text-sm font-bold text-white mb-0.5">
+                        Operating Systems Lab
+                      </p>
+                      <p className="text-[11px] text-slate-400">
+                        Lab Block B • Counts as 2h block
+                      </p>
+                    </div>
+
+                    <p className="text-center text-[11px] text-slate-400 pt-1">
+                      Synced directly to Android home screen in real time.
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* 2. DRAKE MEME: EXPECTATION VS REALITY */}
-      <section id="memes" className="py-16 md:py-20 px-4 sm:px-6 border-b-2 border-slate-900 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+      {/* 2. INTERACTIVE PANIC CALCULATOR */}
+      <section
+        id="calculator"
+        className="relative z-10 py-20 md:py-28 px-4 sm:px-6 border-b border-slate-900/[0.06] dark:border-white/[0.06]"
+      >
         <div className="max-w-5xl mx-auto">
-          
           <div className="text-center mb-12">
-            <span className="text-xs font-black font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400 text-slate-950 border border-slate-900">
-              🗿 CAMPUS LIFE IN A NUTSHELL
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-3">
-              Attendance Math vs. Delusion
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-pill text-blue-600 dark:text-blue-400 text-[11px] font-mono font-bold uppercase tracking-widest mb-4">
+              <Flame size={14} weight="Filled" />
+              <span>Interactive Simulator</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
+              The &ldquo;Can I Bunk Today?&rdquo; Meter
             </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            
-            {/* The Delusion Card */}
-            <div className="bg-rose-50 dark:bg-rose-950/30 p-6 rounded-3xl border-2 border-rose-500/50 relative shadow-[4px_4px_0px_0px_rgba(244,63,94,0.3)]">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="text-2xl">🤡</span>
-                <h3 className="font-black text-lg text-rose-600 dark:text-rose-400">Student Delusion</h3>
-              </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300 font-medium leading-relaxed italic mb-4">
-                &quot;If I attend just ONE lab this week, my overall attendance will definitely shoot up from 52% to 75%. Also the professor probably forgot to take attendance last Wednesday.&quot;
-              </p>
-              <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-rose-200 dark:border-rose-900 text-xs font-mono text-rose-600 dark:text-rose-400 font-bold">
-                Result: Debarred list posted on notice board. Heart attack ensues.
-              </div>
-            </div>
-
-            {/* The Cold Hard Truth Card */}
-            <div className="bg-emerald-50 dark:bg-emerald-950/30 p-6 rounded-3xl border-2 border-emerald-500/50 relative shadow-[4px_4px_0px_0px_rgba(16,185,129,0.3)]">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="text-2xl">🗿</span>
-                <h3 className="font-black text-lg text-emerald-600 dark:text-emerald-400">BunkCalc Cold Truth</h3>
-              </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300 font-medium leading-relaxed italic mb-4">
-                &quot;You have 26/40 classes (65%). To reach 75%, you must attend 16 consecutive lectures without blinking. The professor did not forget attendance. Get out of bed.&quot;
-              </p>
-              <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-emerald-200 dark:border-emerald-900 text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold">
-                Result: Actionable mathematical roadmap. Crisis averted.
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* 3. PANIC CALCULATOR PLAYGROUND */}
-      <section id="calculator" className="py-16 md:py-24 px-4 sm:px-6 border-b-2 border-slate-900 dark:border-slate-800">
-        <div className="max-w-4xl mx-auto">
-          
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 border-2 border-slate-900 text-xs font-black uppercase tracking-wider mb-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-              <Flame size={14} />
-              <span>THE PANIC CALCULATOR</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white">
-              The &quot;Can I Bunk Today?&quot; Meter
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl mx-auto font-medium">
-              Drag the sliders with your actual numbers. Discover if bunking today is a calculated victory or academic suicide.
+            <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-3 max-w-xl mx-auto">
+              Dial in your real numbers. Know instantly whether sleeping in is safe or whether you need a streak.
             </p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-3xl border-3 border-slate-900 dark:border-slate-700 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,0.1)] overflow-hidden p-6 sm:p-8">
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              
-              {/* Inputs */}
-              <div className="space-y-6">
+          <div className="glass-panel rounded-[2rem] p-6 sm:p-9">
+            <div className="grid md:grid-cols-12 gap-8 items-center">
+              {/* Inputs (7 cols) */}
+              <div className="md:col-span-7 space-y-6">
                 <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5 font-mono">
-                    Course / Dreaded Subject
+                  <label
+                    htmlFor="calc-subject-input"
+                    className="block text-[11px] font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2"
+                  >
+                    Course Name
                   </label>
-                  <input 
+                  <input
+                    id="calc-subject-input"
                     type="text"
                     value={calcSubject}
                     onChange={(e) => setCalcSubject(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full glass-well rounded-2xl px-4 py-3 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                     placeholder="e.g. 8:00 AM Digital Electronics"
                   />
                 </div>
 
+                {/* Kinetic Pill Threshold Selector */}
                 <div>
-                  <div className="flex justify-between items-center mb-1.5">
-                    <label className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 font-mono">
-                      Debarment Threshold
-                    </label>
-                    <span className="font-mono text-sm font-black text-amber-500">{calcTarget}% Criteria</span>
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                      Required Attendance
+                    </span>
+                    <span className="font-mono tabular-nums text-xs font-bold text-blue-600 dark:text-blue-400">
+                      {calcTarget}% Cutoff
+                    </span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 gap-1.5 p-1.5 glass-well rounded-2xl">
                     {[75, 80, 85].map((targetVal) => (
                       <button
                         key={targetVal}
+                        type="button"
                         onClick={() => setCalcTarget(targetVal)}
-                        className={`py-2 rounded-xl text-xs font-black transition-all border-2 border-slate-900 ${
+                        className={`py-2 rounded-xl text-xs font-bold transition-all active:scale-[0.98] cursor-pointer ${
                           calcTarget === targetVal
-                            ? 'bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]'
-                            : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-amber-200 dark:hover:bg-slate-700'
+                            ? 'bg-blue-600 text-white shadow-sm'
+                            : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         {targetVal}% Rule
@@ -391,299 +509,513 @@ export default function Home() {
                   </div>
                 </div>
 
+                {/* Total Held Slider */}
                 <div>
-                  <div className="flex justify-between items-center mb-1.5">
-                    <label className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 font-mono">
-                      Total Classes Professor Held
+                  <div className="flex justify-between items-center mb-2">
+                    <label
+                      htmlFor="calc-total-range"
+                      className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400"
+                    >
+                      Total Classes Held
                     </label>
-                    <span className="font-mono text-sm font-black text-slate-900 dark:text-white">{calcTotal}</span>
+                    <span className="font-mono tabular-nums text-sm font-bold text-slate-900 dark:text-white">
+                      {calcTotal}
+                    </span>
                   </div>
-                  <input 
-                    type="range" 
-                    min="5" 
-                    max="80" 
+                  <input
+                    id="calc-total-range"
+                    type="range"
+                    min="5"
+                    max="80"
                     value={calcTotal}
                     onChange={(e) => {
                       const newTotal = Number(e.target.value);
                       setCalcTotal(newTotal);
                       if (calcAttended > newTotal) setCalcAttended(newTotal);
                     }}
-                    className="w-full accent-amber-500 cursor-pointer"
+                    className="w-full kinetic-slider bg-slate-200 dark:bg-slate-800"
                   />
                 </div>
 
+                {/* Attended Slider */}
                 <div>
-                  <div className="flex justify-between items-center mb-1.5">
-                    <label className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 font-mono">
-                      Classes You Actually Attended
+                  <div className="flex justify-between items-center mb-2">
+                    <label
+                      htmlFor="calc-attended-range"
+                      className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400"
+                    >
+                      Classes Attended
                     </label>
-                    <span className="font-mono text-sm font-black text-slate-900 dark:text-white">{calcAttended}</span>
+                    <span className="font-mono tabular-nums text-sm font-bold text-slate-900 dark:text-white">
+                      {calcAttended}
+                    </span>
                   </div>
-                  <input 
-                    type="range" 
-                    min="0" 
-                    max={calcTotal} 
+                  <input
+                    id="calc-attended-range"
+                    type="range"
+                    min="0"
+                    max={calcTotal}
                     value={calcAttended}
                     onChange={(e) => setCalcAttended(Number(e.target.value))}
-                    className="w-full accent-amber-500 cursor-pointer"
+                    className="w-full kinetic-slider bg-slate-200 dark:bg-slate-800"
                   />
                 </div>
               </div>
 
-              {/* Output Box */}
-              <div className="bg-slate-50 dark:bg-slate-950 rounded-2xl p-6 border-2 border-slate-900 dark:border-slate-800 flex flex-col justify-between h-full shadow-inner">
+              {/* Output Readout (5 cols) */}
+              <div className="md:col-span-5 glass-well rounded-3xl p-6 flex flex-col justify-between h-full space-y-5">
                 <div>
-                  <div className="flex justify-between items-center mb-4">
-                    <span className="text-xs font-mono font-black text-slate-500 truncate max-w-[160px]">{calcSubject}</span>
-                    <span className={`px-2.5 py-1 rounded-lg text-xs font-black font-mono ${calcResult.statusColor}`}>
+                  <div className="flex justify-between items-center gap-2 mb-5">
+                    <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 truncate max-w-[160px]">
+                      {calcSubject || 'Subject'}
+                    </span>
+                    <span
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${calcResult.statusColor}`}
+                    >
                       {calcResult.statusTitle}
                     </span>
                   </div>
 
-                  <div className="flex items-baseline gap-2 mb-4">
-                    <span className="text-5xl font-black text-slate-900 dark:text-white tracking-tight font-mono">
-                      {calcResult.pct}%
-                    </span>
-                    <span className="text-xs text-slate-500 font-mono font-bold">score</span>
+                  {/* Ring + Percentage */}
+                  <div className="flex items-center gap-5 mb-5">
+                    <div className="relative w-24 h-24 shrink-0">
+                      <svg className="w-24 h-24 -rotate-90" viewBox="0 0 96 96" aria-hidden="true">
+                        <circle
+                          cx="48"
+                          cy="48"
+                          r={radius}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="7"
+                          className="text-slate-200 dark:text-white/[0.08]"
+                        />
+                        <circle
+                          cx="48"
+                          cy="48"
+                          r={radius}
+                          fill="none"
+                          stroke={calcResult.accentStroke}
+                          strokeWidth="7"
+                          strokeLinecap="round"
+                          strokeDasharray={circumference}
+                          strokeDashoffset={strokeDashoffset}
+                          className="transition-all duration-300"
+                        />
+                      </svg>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center">
+                        <span className="text-lg font-black font-mono tabular-nums text-slate-900 dark:text-white">
+                          {calcResult.pct}%
+                        </span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="text-3xl font-black font-mono tabular-nums text-slate-900 dark:text-white leading-none mb-1.5">
+                        {calcResult.isSafe ? `+${calcResult.margin}` : `-${calcResult.margin}`}
+                      </div>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                        {calcResult.isSafe
+                          ? 'Safe skips left'
+                          : 'Classes needed to recover'}
+                      </p>
+                    </div>
                   </div>
 
-                  <p className="text-sm font-bold text-slate-800 dark:text-slate-200 leading-relaxed mb-6 bg-white dark:bg-slate-900 p-4 rounded-xl border-2 border-slate-900 dark:border-slate-700 shadow-sm">
+                  <p className="text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed p-3.5 rounded-2xl bg-white/80 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/[0.06]">
                     {calcResult.message}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t-2 border-slate-900/20 dark:border-slate-800">
-                  <div className="text-[11px] font-black uppercase tracking-wider text-slate-500 mb-2 font-mono">Tomorrow Morning&apos;s Consequence:</div>
-                  <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                    <div className="bg-emerald-100 dark:bg-emerald-950/40 p-2.5 rounded-xl border border-emerald-500/30 text-emerald-900 dark:text-emerald-300 font-bold">
-                      <div className="text-[10px] text-emerald-700 dark:text-emerald-400">If you attend:</div>
-                      <strong>{calcResult.nextClassIfPresent}%</strong>
+                {/* Tomorrow Consequence */}
+                <div className="pt-4 border-t border-slate-900/[0.06] dark:border-white/[0.06]">
+                  <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500 mb-2.5">
+                    Next Class Impact
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5 font-mono tabular-nums">
+                    <div className="rounded-2xl p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300">
+                      <div className="text-[10px] opacity-80 mb-0.5">If you attend</div>
+                      <strong className="text-sm">{calcResult.nextClassIfPresent}%</strong>
                     </div>
-                    <div className="bg-rose-100 dark:bg-rose-950/40 p-2.5 rounded-xl border border-rose-500/30 text-rose-900 dark:text-rose-300 font-bold">
-                      <div className="text-[10px] text-rose-700 dark:text-rose-400">If you sleep in:</div>
-                      <strong>{calcResult.nextClassIfAbsent}%</strong>
+                    <div className="rounded-2xl p-3 bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-300">
+                      <div className="text-[10px] opacity-80 mb-0.5">If you skip</div>
+                      <strong className="text-sm">{calcResult.nextClassIfAbsent}%</strong>
                     </div>
                   </div>
                 </div>
-
               </div>
-
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* 4. GIGACHAD SURVIVAL ARSENAL */}
-      <section id="features" className="py-16 md:py-24 px-4 sm:px-6 bg-white dark:bg-slate-900/40 border-b-2 border-slate-900 dark:border-slate-800">
+      {/* 3. ASYMMETRIC BENTO SHOWCASE */}
+      <section
+        id="features"
+        className="relative z-10 py-20 md:py-28 px-4 sm:px-6 border-b border-slate-900/[0.06] dark:border-white/[0.06]"
+      >
         <div className="max-w-7xl mx-auto">
-          
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white">
-              The GigaChad Survival Arsenal
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-pill text-cyan-600 dark:text-cyan-400 text-[11px] font-mono font-bold uppercase tracking-widest mb-4">
+              <Sparkles size={14} weight="Filled" />
+              <span>Engineered For Campus</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
+              Everything ERP Portals Wish They Had.
             </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-xl mx-auto mt-2 font-medium">
-              We engineered this to beat university bureaucracy at its own game.
+            <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-xl mx-auto mt-3">
+              Zero login captchas, zero waiting—built around how college timetables actually work.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            <div className="bg-amber-50/60 dark:bg-slate-900 p-7 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
-                🛌
+          {/* Asymmetric Bento Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5">
+            {/* Hero Bento 1: Section Share QR */}
+            <div className="md:col-span-6 lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="w-11 h-11 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center justify-center mb-4">
+                    <Qr size={22} weight="Outline" />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                    Section Share QR &amp; .bunkcalc Files
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
+                    One student scans the timetable; the entire section imports every subject, faculty name, and lab block in 2 seconds via offline camera QR or shared links.
+                  </p>
+                </div>
               </div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">The Bedside Decision Engine</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                Check your exact bunk margin with one eye open while your alarm is ringing. Know whether getting out of bed is mathematically mandatory.
-              </p>
+
+              <div className="glass-well rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-white/10 p-1.5 flex items-center justify-center text-slate-900 dark:text-white border border-slate-900/10 dark:border-white/10">
+                    <Qr size={22} weight="Filled" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-slate-900 dark:text-white">
+                      Section CSE-2 Bundle
+                    </p>
+                    <p className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                      6 Subjects • 2 Labs • Offline Payload
+                    </p>
+                  </div>
+                </div>
+                <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+                  CAMERA READY
+                </span>
+              </div>
             </div>
 
-            <div className="bg-amber-50/60 dark:bg-slate-900 p-7 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
-                🎨
+            {/* Hero Bento 2: Native Android Home Screen Widgets */}
+            <div className="md:col-span-6 lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-5">
+              <div>
+                <div className="w-11 h-11 rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 flex items-center justify-center mb-4">
+                  <Widget size={22} weight="Filled" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                  Native Android Home Widgets
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Check your next classroom and overall standing straight from your launcher without opening the app.
+                </p>
               </div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">Neumorphic Soft UI 2.0</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                Tactile dual-shadow physical design with custom Light &amp; Dark themes, sunken input wells, and zero-latency instant tab navigation.
-              </p>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="glass-well rounded-2xl p-3.5">
+                  <span className="text-[9px] font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-1">
+                    NEXT CLASS
+                  </span>
+                  <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                    Algorithms
+                  </p>
+                  <p className="text-[10px] font-mono tabular-nums text-slate-500 dark:text-slate-400 mt-0.5">
+                    09:00 • C-204
+                  </p>
+                </div>
+                <div className="glass-well rounded-2xl p-3.5">
+                  <span className="text-[9px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-1">
+                    OVERALL
+                  </span>
+                  <p className="text-lg font-black font-mono tabular-nums text-slate-900 dark:text-white leading-tight">
+                    82.4%
+                  </p>
+                  <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                    +4 safe skips
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="bg-amber-50/60 dark:bg-slate-900 p-7 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-purple-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
-                🛡️
+            {/* Mid Row 3 Cards */}
+            <div className="md:col-span-2 lg:col-span-4 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
+              <div>
+                <div className="w-10 h-10 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 flex items-center justify-center mb-4">
+                  <DocumentUpload size={20} weight="Filled" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1.5">
+                  AI &amp; PDF Timetable + Holiday Scan
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Upload a timetable image or semester academic calendar PDF to auto-populate classes, breaks, and semester end dates.
+                </p>
               </div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">100% Offline &amp; Private</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                No account creation, no invasive tracking, and zero servers between you and your attendance. Everything lives exclusively on your local device.
-              </p>
             </div>
 
-            <div className="bg-amber-50/60 dark:bg-slate-900 p-7 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-rose-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
-                🔒
+            <div className="md:col-span-2 lg:col-span-4 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
+              <div>
+                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center mb-4">
+                  <Clock size={20} weight="Outline" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1.5">
+                  2-Hour Lab Block Consolidation
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Consecutive lab periods merge into a single 2-hour block—one tap marks attendance while weighing 2 session credits cleanly.
+                </p>
               </div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">Anti-Roommate Biometric Vault</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                Hostel roommates love taking your unlocked phone and marking you absent for laughs. Fingerprint &amp; PIN lock keeps your record completely tamper-proof.
-              </p>
             </div>
 
-            <div className="bg-amber-50/60 dark:bg-slate-900 p-7 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-cyan-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
-                🏥
+            <div className="md:col-span-2 lg:col-span-4 glass-panel rounded-3xl p-6 flex flex-col justify-between gap-4">
+              <div>
+                <div className="w-10 h-10 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 flex items-center justify-center mb-4">
+                  <LockKeyhole size={20} weight="Filled" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1.5">
+                  Biometric &amp; PIN Vault
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Protect attendance logs from roommates with Android hardware fingerprint unlock and salted PBKDF2-SHA256 PIN verification.
+                </p>
               </div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">Debarment Recovery Roadmap</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                Got sick or took an unplanned week off? Get the exact number of consecutive lectures you must attend in each subject to cross 75% again.
-              </p>
             </div>
 
-            <div className="bg-amber-50/60 dark:bg-slate-900 p-7 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-400 text-slate-950 flex items-center justify-center mb-5 text-2xl border-2 border-slate-900">
-                🎉
+            {/* Bottom Wide Pair */}
+            <div className="md:col-span-3 lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-7 flex items-start gap-4">
+              <div className="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center shrink-0">
+                <Calendar size={22} weight="Outline" />
               </div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">Mass Bunk &amp; Holiday Freeze</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                College fests, sudden campus holidays, or collective mass bunks. Freeze calculations on those dates so the math doesn&apos;t penalize you.
-              </p>
+              <div>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1.5">
+                  Holiday Freeze &amp; Recovery Streaks
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Exclude college fests, mid-sems, and campus holidays so streaks stay intact, while seeing the exact recovery roadmap for low-attendance courses.
+                </p>
+              </div>
             </div>
 
+            <div className="md:col-span-3 lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-7 flex items-start gap-4">
+              <div className="w-11 h-11 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 flex items-center justify-center shrink-0">
+                <FileText size={22} weight="Outline" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1.5">
+                  Multi-Page PDF Reports &amp; .ics Sync
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Export clean semester summary PDFs, push schedules to Google/Apple Calendar via .ics, or generate Meme Wrapped share cards completely offline.
+                </p>
+              </div>
+            </div>
           </div>
-
         </div>
       </section>
 
-      {/* 5. MEME REVIEWS */}
-      <section className="py-16 md:py-20 px-4 sm:px-6 border-b-2 border-slate-900 dark:border-slate-800">
-        <div className="max-w-6xl mx-auto">
-          
+      {/* 4. REALITY CHECK (DELUSION VS MATH) */}
+      <section
+        id="memes"
+        className="relative z-10 py-20 md:py-24 px-4 sm:px-6 border-b border-slate-900/[0.06] dark:border-white/[0.06]"
+      >
+        <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <span className="text-xs font-black font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400 text-slate-950 border border-slate-900">
-              🗣️ REVIEWS FROM THE CANTEEN
+            <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-widest px-3.5 py-1 rounded-full glass-pill text-slate-600 dark:text-slate-300 mb-4">
+              Campus Reality Check
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-3">
-              Words of Academic Survival
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+              Wishful Thinking vs. Semester Math
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="glass-panel rounded-3xl p-6 sm:p-7 border-rose-500/20">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-bold text-lg text-rose-600 dark:text-rose-400">
+                  Gut Feeling
+                </h3>
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                  Risky
+                </span>
+              </div>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                &ldquo;If I attend just one lab this week, my attendance will probably jump from 52% to 75%. Also, the professor probably skipped roll call last Wednesday.&rdquo;
+              </p>
+              <div className="glass-well rounded-2xl p-3.5 text-xs font-mono text-rose-600 dark:text-rose-400 font-semibold">
+                Outcome: Short by 9% right before hall tickets release.
+              </div>
+            </div>
+
+            <div className="glass-panel rounded-3xl p-6 sm:p-7 border-emerald-500/20">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-bold text-lg text-emerald-600 dark:text-emerald-400">
+                  BunkCalc Telemetry
+                </h3>
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  Verified
+                </span>
+              </div>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                &ldquo;You stand at 26/40 (65.0%). Attending the next 16 consecutive sessions recovers 75.0%. Your morning lecture starts in 25 minutes—head out now.&rdquo;
+              </p>
+              <div className="glass-well rounded-2xl p-3.5 text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
+                Outcome: Clear action plan. Debarment avoided cleanly.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. STUDENT TESTIMONIALS */}
+      <section className="relative z-10 py-20 md:py-24 px-4 sm:px-6 border-b border-slate-900/[0.06] dark:border-white/[0.06]">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+              Trusted Across Hostels &amp; Lecture Halls
             </h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <div className="text-amber-500 font-mono text-sm mb-3">★★★★★</div>
-              <p className="text-sm text-slate-700 dark:text-slate-300 font-medium mb-4 italic">
-                &quot;My attendance was at 42%. BunkCalc told me to stop dreaming and attend the next 11 lectures. Today I sat for exams. 10/10 brutal honesty.&quot;
-              </p>
-              <div className="font-mono text-xs font-black text-slate-950 dark:text-slate-200">
-                — Last Bencher, Mechanical Engg
+            {[
+              {
+                quote:
+                  'My attendance hit 42% after fests. BunkCalc showed I needed 11 straight classes—followed it step by step and cleared eligibility with zero panic.',
+                author: 'Aarav M.',
+                dept: 'Mechanical Engg • 6th Sem',
+              },
+              {
+                quote:
+                  'One person scanned our timetable PDF and 45 people in our section imported it via QR in two minutes. Easily the best semester starter.',
+                author: 'Sneha R.',
+                dept: 'Computer Science • 4th Sem',
+              },
+              {
+                quote:
+                  'University ERP asked for two captchas at 7:55 AM and timed out. BunkCalc opened instantly offline and confirmed I still had 3 safe skips.',
+                author: 'Rohan K.',
+                dept: 'Electronics & Comm • 5th Sem',
+              },
+            ].map((review, idx) => (
+              <div key={idx} className="glass-panel rounded-3xl p-6 flex flex-col justify-between gap-5">
+                <div>
+                  <div className="flex items-center gap-1 text-amber-400 mb-4">
+                    {[...Array(5)].map((_, starIdx) => (
+                      <Star key={starIdx} size={15} weight="Filled" />
+                    ))}
+                  </div>
+                  <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    &ldquo;{review.quote}&rdquo;
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-slate-900/[0.06] dark:border-white/[0.06]">
+                  <p className="text-xs font-bold text-slate-900 dark:text-white">
+                    {review.author}
+                  </p>
+                  <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                    {review.dept}
+                  </p>
+                </div>
               </div>
-            </div>
-
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <div className="text-amber-500 font-mono text-sm mb-3">★★★★★</div>
-              <p className="text-sm text-slate-700 dark:text-slate-300 font-medium mb-4 italic">
-                &quot;BunkCalc saved me from a debar list in 4th sem. Knowing exactly how many classes I can safely skip gives elite peace of mind.&quot;
-              </p>
-              <div className="font-mono text-xs font-black text-slate-950 dark:text-slate-200">
-                — Canteen Regular, Computer Science
-              </div>
-            </div>
-
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border-2 border-slate-900 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <div className="text-amber-500 font-mono text-sm mb-3">★★★★★</div>
-              <p className="text-sm text-slate-700 dark:text-slate-300 font-medium mb-4 italic">
-                &quot;I opened the university portal at 7:55 AM, it asked for 2 Captchas and then crashed. BunkCalc opened in 0.05 seconds and told me I could sleep in.&quot;
-              </p>
-              <div className="font-mono text-xs font-black text-slate-950 dark:text-slate-200">
-                — Recovered Slacker, Civil Engg
-              </div>
-            </div>
-
+            ))}
           </div>
-
         </div>
       </section>
 
-      {/* 6. MEME FAQ */}
-      <section id="faq" className="py-16 md:py-24 px-4 sm:px-6 border-b-2 border-slate-900 dark:border-slate-800 bg-white dark:bg-slate-900/30">
+      {/* 6. FAQ ACCORDION */}
+      <section
+        id="faq"
+        className="relative z-10 py-20 md:py-24 px-4 sm:px-6 border-b border-slate-900/[0.06] dark:border-white/[0.06]"
+      >
         <div className="max-w-3xl mx-auto">
-          
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
-              Student Survival FAQ
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+              Frequently Asked Questions
             </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 font-medium">
-              Questions you were too terrified to ask in the departmental office.
+            <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">
+              Quick answers about offline math, widgets, privacy, and sideloading.
             </p>
           </div>
 
           <div className="space-y-3">
             {faqs.map((faq, idx) => (
-              <div 
-                key={idx} 
-                className="bg-amber-50/50 dark:bg-slate-900 rounded-2xl border-2 border-slate-900 dark:border-slate-800 overflow-hidden shadow-sm"
-              >
+              <div key={idx} className="glass-panel rounded-3xl overflow-hidden">
                 <button
+                  type="button"
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full flex items-center justify-between p-5 text-left font-black text-sm sm:text-base text-slate-900 dark:text-white"
+                  aria-expanded={openFaq === idx}
+                  className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer"
                 >
                   <span>{faq.q}</span>
-                  <ChevronDown className={`shrink-0 text-slate-900 dark:text-slate-400 transition-transform duration-200 ${openFaq === idx ? 'rotate-180' : ''}`} size={18} />
+                  <ChevronDown
+                    size={18}
+                    weight="Outline"
+                    className={`shrink-0 text-slate-400 transition-transform duration-200 ${
+                      openFaq === idx ? 'rotate-180 text-blue-500' : ''
+                    }`}
+                  />
                 </button>
                 {openFaq === idx && (
-                  <div className="px-5 pb-5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed border-t-2 border-slate-900/10 dark:border-slate-800 pt-3 font-medium">
+                  <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-900/[0.06] dark:border-white/[0.06] pt-3.5">
                     {faq.a}
                   </div>
                 )}
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
       {/* 7. FINAL DOWNLOAD CTA */}
-      <section className="py-16 md:py-24 px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto bg-amber-400 text-slate-950 rounded-[2.5rem] p-8 sm:p-12 md:p-16 border-4 border-slate-900 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] text-center relative overflow-hidden">
-          
+      <section className="relative z-10 py-20 md:py-28 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto rounded-[2.5rem] p-8 sm:p-12 md:p-16 text-center relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#0b1324] to-[#080c14] text-white border border-white/12 shadow-[0_30px_80px_-20px_rgba(37,99,235,0.35),inset_0_1px_0_rgba(255,255,255,0.12)]">
+          <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />
+
           <div className="relative z-10">
-            <img 
-              src="/icon-512.png" 
-              alt="BunkCalc App Icon" 
-              className="w-20 h-20 mx-auto mb-5 rounded-3xl p-2 bg-white border-3 border-slate-900 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] object-contain hover:rotate-3 transition-transform" 
+            <img
+              src="/icon-512.png"
+              alt="BunkCalc App Icon"
+              className="w-20 h-20 mx-auto mb-6 rounded-3xl p-2 bg-white/10 border border-white/15 backdrop-blur-md object-contain shadow-xl"
             />
 
-            <span className="inline-block px-3.5 py-1 rounded-full bg-slate-950 text-white text-xs font-mono font-black mb-6 border-2 border-slate-900 shadow-sm">
-              ⚡ 0% DEBARMENT RISK • RELEASE v{APP_VERSION}
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.08] border border-white/15 text-xs font-mono tabular-nums font-semibold text-blue-300 mb-6">
+              <span>RELEASE v{APP_VERSION}</span>
+              <span>•</span>
+              <span>ZERO TELEMETRY</span>
             </span>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-4 tracking-tight leading-tight">
-              Sleep with a clear conscience.
+              Sleep with clear math.
             </h2>
 
-            <p className="text-slate-900 text-base sm:text-lg max-w-xl mx-auto mb-8 leading-relaxed font-bold">
-              Download the APK, track your classes, and never do desperate mental math in bed ever again.
+            <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+              Install BunkCalc directly on Android, import your section schedule in seconds, and keep your attendance buffer crystal clear.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
-              <a 
-                href="/bunkcalc.apk" 
+              <a
+                href="/bunkcalc.apk"
                 download="BunkCalc.apk"
-                className="w-full sm:w-auto bg-slate-950 hover:bg-slate-900 active:translate-x-1 active:translate-y-1 text-white px-8 py-4 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-3 transition-all border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]"
+                className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_30px_rgba(37,99,235,0.45)] active:scale-[0.98] transition-all"
               >
-                <Download size={20} strokeWidth={2.5} />
-                <span>GET BUNKCALC APK (8 MB)</span>
+                <Download size={20} weight="Filled" />
+                <span>Download BunkCalc APK (8 MB)</span>
               </a>
             </div>
 
-            <p className="text-xs font-mono font-black text-slate-800">
-              Compatible with Android 8.0+ • Universal Build • 100% Free &amp; Offline
+            <p className="text-xs font-mono text-slate-400">
+              Android 8.0+ • Universal APK • 100% Free &amp; Offline
             </p>
           </div>
-
         </div>
       </section>
-
     </div>
   );
 }

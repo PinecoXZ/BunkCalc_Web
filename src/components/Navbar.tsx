@@ -6,198 +6,228 @@ import { APP_VERSION } from '../constants';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [isDark, setIsDark] = useState(() => {
     if (typeof window === 'undefined') return true;
     const savedTheme = localStorage.getItem('bunkcalc-theme');
-    return savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return savedTheme ? savedTheme === 'dark' : true;
   });
   const location = useLocation();
 
   useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', isDark);
   }, [isDark]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const toggleTheme = () => {
     const nextDark = !isDark;
     setIsDark(nextDark);
-    if (nextDark) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('bunkcalc-theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('bunkcalc-theme', 'light');
-    }
+    document.documentElement.classList.toggle('dark', nextDark);
+    localStorage.setItem('bunkcalc-theme', nextDark ? 'dark' : 'light');
   };
 
   const isHomePage = location.pathname === '/';
 
-  return (
-    <nav className="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        
-        {/* Brand */}
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <img 
-            src="/icon-192.png" 
-            alt="BunkCalc App Logo" 
-            className="w-8 h-8 rounded-lg object-contain drop-shadow-sm group-hover:scale-105 transition-transform" 
-          />
-          <span className="text-lg font-black tracking-tight text-slate-900 dark:text-white uppercase font-mono">
-            BunkCalc
-          </span>
-          <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
-            v{APP_VERSION}
-          </span>
-        </Link>
+  const navLinkClass =
+    'px-3 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap shrink-0 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.07] transition-colors duration-150';
 
-        {/* Clean Center Links */}
-        <div className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+  return (
+    <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
+      <div
+        className={`max-w-5xl mx-auto pointer-events-auto rounded-full transition-all duration-300 glass-pill ${
+          scrolled
+            ? 'shadow-xl shadow-slate-950/10 dark:shadow-black/60'
+            : ''
+        }`}
+      >
+        <div className="px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+          {/* Brand */}
+          <Link
+            to="/"
+            onClick={() => setIsMenuOpen(false)}
+            className="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full shrink-0 group active:scale-[0.98] transition-transform"
+          >
+            <img
+              src="/icon-192.png"
+              alt="BunkCalc App Logo"
+              className="w-7 h-7 rounded-xl object-contain bg-white p-0.5 ring-1 ring-slate-900/10 dark:ring-white/20 group-hover:scale-105 transition-transform"
+            />
+            <span className="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">
+              BunkCalc
+            </span>
+            <span className="text-[10px] font-mono tabular-nums font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 whitespace-nowrap">
+              v{APP_VERSION}
+            </span>
+          </Link>
+
+          {/* Center Kinetic Nav Links (collapse cleanly below lg so tablet 768px never wraps) */}
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-0.5">
+            {isHomePage ? (
+              <>
+                <a href="#calculator" className={navLinkClass}>
+                  Calculator
+                </a>
+                <a href="#features" className={navLinkClass}>
+                  Features
+                </a>
+                <a href="#memes" className={navLinkClass}>
+                  Reality Check
+                </a>
+                <a href="#faq" className={navLinkClass}>
+                  FAQ
+                </a>
+              </>
+            ) : (
+              <Link to="/" className={navLinkClass}>
+                Home
+              </Link>
+            )}
+            <Link
+              to="/support"
+              className={`${navLinkClass} ${
+                location.pathname === '/support'
+                  ? 'bg-slate-900/[0.06] dark:bg-white/[0.1] text-slate-950 dark:text-white'
+                  : ''
+              }`}
+            >
+              Support
+            </Link>
+          </nav>
+
+          {/* Desktop Right Actions */}
+          <div className="hidden lg:flex items-center gap-1.5 shrink-0">
+            <a
+              href="https://github.com/PinecoXZ"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+              aria-label="GitHub repository"
+            >
+              <GithubIcon size={17} />
+            </a>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle dark mode"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.08] active:scale-[0.96] transition-all cursor-pointer"
+            >
+              {isDark ? <Sun size={18} weight="Outline" /> : <Moon size={18} weight="Outline" />}
+            </button>
+
+            <a
+              href="/bunkcalc.apk"
+              download="BunkCalc.apk"
+              className="ml-1 bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2 rounded-full text-xs whitespace-nowrap shrink-0 flex items-center gap-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_14px_rgba(37,99,235,0.35)] active:scale-[0.97] transition-all"
+            >
+              <Download size={15} weight="Filled" />
+              <span>Download APK</span>
+            </a>
+          </div>
+
+          {/* Mobile & Tablet Controls (44x44px min tap targets) */}
+          <div className="flex lg:hidden items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle dark mode"
+              className="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 active:scale-[0.95] transition-transform cursor-pointer"
+            >
+              {isDark ? <Sun size={19} weight="Outline" /> : <Moon size={19} weight="Outline" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
+              className="w-11 h-11 rounded-full flex items-center justify-center text-slate-800 dark:text-slate-200 active:scale-[0.95] transition-transform cursor-pointer"
+            >
+              {isMenuOpen ? <X size={20} weight="Outline" /> : <Menu size={20} weight="Outline" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile / Tablet Glass Drawer */}
+      {isMenuOpen && (
+        <div className="lg:hidden max-w-5xl mx-auto mt-2.5 pointer-events-auto bg-white/95 dark:bg-[#080c14]/95 backdrop-blur-2xl border border-slate-900/10 dark:border-white/12 shadow-2xl rounded-3xl p-4 flex flex-col gap-1 text-sm font-semibold">
           {isHomePage ? (
             <>
-              <a href="#calculator" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+              <a
+                href="#calculator"
+                onClick={() => setIsMenuOpen(false)}
+                className="px-3.5 py-3 rounded-2xl hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+              >
                 Calculator
               </a>
-              <a href="#memes" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
-                Reality Check
-              </a>
-              <a href="#features" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+              <a
+                href="#features"
+                onClick={() => setIsMenuOpen(false)}
+                className="px-3.5 py-3 rounded-2xl hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+              >
                 Features
               </a>
-              <a href="#faq" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+              <a
+                href="#memes"
+                onClick={() => setIsMenuOpen(false)}
+                className="px-3.5 py-3 rounded-2xl hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+              >
+                Reality Check
+              </a>
+              <a
+                href="#faq"
+                onClick={() => setIsMenuOpen(false)}
+                className="px-3.5 py-3 rounded-2xl hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+              >
                 FAQ
               </a>
             </>
           ) : (
-            <Link to="/" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+            <Link
+              to="/"
+              onClick={() => setIsMenuOpen(false)}
+              className="px-3.5 py-3 rounded-2xl hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+            >
               Home
             </Link>
           )}
 
-          <Link to="/support" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
-            Support
-          </Link>
-        </div>
-
-        {/* Clean Right Actions */}
-        <div className="hidden md:flex items-center gap-3">
-          <a 
-            href="https://github.com/PinecoXZ" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
-            aria-label="GitHub repository"
-          >
-            <GithubIcon size={18} />
-          </a>
-
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle dark mode"
-            className="p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
-          >
-            {isDark ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-
-          <a 
-            href="/bunkcalc.apk" 
-            download="BunkCalc.apk"
-            className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
-          >
-            <Download size={14} strokeWidth={2.2} />
-            <span>Download APK</span>
-          </a>
-        </div>
-
-        {/* Mobile controls */}
-        <div className="flex md:hidden items-center gap-1">
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle dark mode"
-            className="p-2 text-slate-600 dark:text-slate-300"
-          >
-            {isDark ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-
-          <button 
-            className="p-2 text-slate-800 dark:text-slate-200" 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-
-      </div>
-
-      {/* Mobile Drawer */}
-      {isMenuOpen && (
-        <div className="md:hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 px-5 py-4 flex flex-col gap-3 text-sm font-semibold shadow-xl">
-          {isHomePage && (
-            <>
-              <a 
-                href="#calculator" 
-                onClick={() => setIsMenuOpen(false)}
-                className="py-1.5 hover:text-amber-500 transition-colors"
-              >
-                Calculator
-              </a>
-              <a 
-                href="#memes" 
-                onClick={() => setIsMenuOpen(false)}
-                className="py-1.5 hover:text-amber-500 transition-colors"
-              >
-                Reality Check
-              </a>
-              <a 
-                href="#features" 
-                onClick={() => setIsMenuOpen(false)}
-                className="py-1.5 hover:text-amber-500 transition-colors"
-              >
-                Features
-              </a>
-              <a 
-                href="#faq" 
-                onClick={() => setIsMenuOpen(false)}
-                className="py-1.5 hover:text-amber-500 transition-colors"
-              >
-                FAQ
-              </a>
-            </>
-          )}
-          
-          <Link 
-            to="/support" 
+          <Link
+            to="/support"
             onClick={() => setIsMenuOpen(false)}
-            className="py-1.5 hover:text-amber-500 transition-colors"
+            className="px-3.5 py-3 rounded-2xl hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.08] transition-colors"
           >
             Support &amp; Setup
           </Link>
 
-          <a 
-            href="https://github.com/PinecoXZ" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a
+            href="https://github.com/PinecoXZ"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setIsMenuOpen(false)}
-            className="py-1.5 flex items-center gap-2 text-slate-600 dark:text-slate-400"
+            className="px-3.5 py-3 rounded-2xl flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.08] transition-colors"
           >
             <GithubIcon size={16} />
             <span>GitHub (@PinecoXZ)</span>
           </a>
 
-          <a 
-            href="/bunkcalc.apk" 
+          <a
+            href="/bunkcalc.apk"
             download="BunkCalc.apk"
-            className="w-full bg-amber-400 text-slate-950 py-2.5 rounded-xl font-black text-xs flex items-center justify-center gap-2 shadow-sm mt-1"
+            className="mt-2 w-full bg-blue-600 hover:bg-blue-500 text-white py-3.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25 active:scale-[0.98] transition-all"
           >
-            <Download size={15} />
+            <Download size={16} weight="Filled" />
             <span>Download APK v{APP_VERSION}</span>
           </a>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

@@ -1,4 +1,4 @@
-export interface AttendanceEvaluation {
+interface AttendanceEvaluation {
   pct: string;
   pctValue: number;
   isSafe: boolean;
