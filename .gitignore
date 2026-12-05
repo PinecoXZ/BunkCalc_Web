@@ -29,5 +29,8 @@ dist-ssr
 .env.*
 !.env.example
 
+# APK binaries — distribute via GitHub Releases, never commit into git
+*.apk
+
 # OS files
 Thumbs.db

@@ -1,6 +1,8 @@
 import { Mobile, CheckCircle, Download } from 'reicon-react';
+import { useLatestRelease } from '../lib/useLatestRelease';
 
 export default function Support() {
+  const { apkUrl, version } = useLatestRelease();
   return (
     <div className="pt-28 sm:pt-32 pb-24 px-4 sm:px-6 min-h-screen relative overflow-hidden">
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[38rem] h-[22rem] bg-blue-500/10 dark:bg-blue-500/12 rounded-full blur-3xl pointer-events-none" />
@@ -33,7 +35,7 @@ export default function Support() {
                 {
                   step: '01',
                   title: 'Download the APK',
-                  text: 'Grab the latest BunkCalc.apk directly from the button below or the top bar.',
+                  text: 'Grab the latest BunkCalc.apk directly from GitHub Releases using any download button on the site.',
                 },
                 {
                   step: '02',
@@ -71,12 +73,13 @@ export default function Support() {
 
               <div className="pt-2">
                 <a
-                  href="/bunkcalc.apk"
-                  download="BunkCalc.apk"
+                  href={apkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3.5 rounded-2xl text-sm shadow-lg shadow-blue-600/25 active:scale-[0.98] transition-all"
                 >
                   <Download size={18} weight="Filled" />
-                  <span>Download BunkCalc APK</span>
+                  <span>Download BunkCalc APK v{version}</span>
                 </a>
               </div>
             </div>

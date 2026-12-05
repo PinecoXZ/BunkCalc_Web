@@ -8,7 +8,7 @@
       - style-src 'self' 'unsafe-inline': Inline styles allowed for styling.
       - img-src 'self' data: blob:: data URIs and assets allowed.
       - media-src 'self': Local media assets.
-      - connect-src 'self': Offline-first/no external tracking APIs.
+      - connect-src 'self' https://api.github.com: Allows fetching latest release metadata from GitHub.
       - object-src 'none': Prevents plugin injection attacks.
       - base-uri 'self': Prevents base hijacking.
     -->
@@ -18,7 +18,7 @@
                style-src 'self' 'unsafe-inline';
                img-src 'self' data: blob:;
                media-src 'self';
-               connect-src 'self';
+               connect-src 'self' https://api.github.com;
                object-src 'none';
                base-uri 'self';" />
     <meta name="referrer" content="no-referrer-when-downgrade" />

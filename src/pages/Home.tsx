@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
-import { APP_VERSION } from '../constants';
 import { evaluateAttendance } from '../lib/attendanceMath';
+import { useLatestRelease } from '../lib/useLatestRelease';
 import {
   ArrowDown,
   Calculator,
@@ -23,6 +23,7 @@ import {
 } from 'reicon-react';
 
 export default function Home() {
+  const { version, apkUrl, releaseUrl, sizeLabel } = useLatestRelease();
   // --- HERO SIMULATOR STATE ---
   const [heroAttended, setHeroAttended] = useState(21);
   const [heroTotal, setHeroTotal] = useState(26);
@@ -168,7 +169,7 @@ export default function Home() {
               </span>
               <span className="text-slate-400">•</span>
               <span className="font-mono tabular-nums text-blue-600 dark:text-blue-400 font-bold">
-                v{APP_VERSION}
+                v{version}
               </span>
             </div>
 
@@ -186,8 +187,9 @@ export default function Home() {
             {/* Primary & Secondary CTAs */}
             <div className="flex flex-col sm:flex-row items-center gap-3.5 justify-center lg:justify-start mb-10">
               <a
-                href="/bunkcalc.apk"
-                download="BunkCalc.apk"
+                href={apkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white px-7 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_28px_-6px_rgba(37,99,235,0.45)] active:scale-[0.98] transition-all"
               >
                 <Download size={19} weight="Filled" />
@@ -986,7 +988,7 @@ export default function Home() {
             />
 
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.08] border border-white/15 text-xs font-mono tabular-nums font-semibold text-blue-300 mb-6">
-              <span>RELEASE v{APP_VERSION}</span>
+              <span>RELEASE v{version}</span>
               <span>•</span>
               <span>ZERO TELEMETRY</span>
             </span>
@@ -1001,17 +1003,26 @@ export default function Home() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
               <a
-                href="/bunkcalc.apk"
-                download="BunkCalc.apk"
+                href={apkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_30px_rgba(37,99,235,0.45)] active:scale-[0.98] transition-all"
               >
                 <Download size={20} weight="Filled" />
-                <span>Download BunkCalc APK (8 MB)</span>
+                <span>Download BunkCalc APK ({sizeLabel})</span>
               </a>
             </div>
 
             <p className="text-xs font-mono text-slate-400">
-              Android 8.0+ • Universal APK • 100% Free &amp; Offline
+              Android 8.0+ • Universal APK • 100% Free &amp; Offline &bull;{' '}
+              <a
+                href={releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-300 hover:text-blue-200 underline underline-offset-4"
+              >
+                View GitHub Release
+              </a>
             </p>
           </div>
         </div>

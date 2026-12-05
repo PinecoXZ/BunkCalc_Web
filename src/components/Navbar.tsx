@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Download, Menu, X, Sun, Moon } from 'reicon-react';
 import { GithubIcon } from './GithubIcon';
-import { APP_VERSION } from '../constants';
+import { GITHUB_REPO_URL } from '../constants';
+import { useLatestRelease } from '../lib/useLatestRelease';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -13,6 +14,7 @@ export default function Navbar() {
     return savedTheme ? savedTheme === 'dark' : true;
   });
   const location = useLocation();
+  const { version, apkUrl } = useLatestRelease();
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -62,7 +64,7 @@ export default function Navbar() {
               BunkCalc
             </span>
             <span className="text-[10px] font-mono tabular-nums font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 whitespace-nowrap">
-              v{APP_VERSION}
+              v{version}
             </span>
           </Link>
 
@@ -103,7 +105,7 @@ export default function Navbar() {
           {/* Desktop Right Actions */}
           <div className="hidden lg:flex items-center gap-1.5 shrink-0">
             <a
-              href="https://github.com/PinecoXZ"
+              href={GITHUB_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.08] transition-colors"
@@ -122,8 +124,9 @@ export default function Navbar() {
             </button>
 
             <a
-              href="/bunkcalc.apk"
-              download="BunkCalc.apk"
+              href={apkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="ml-1 bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2 rounded-full text-xs whitespace-nowrap shrink-0 flex items-center gap-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_14px_rgba(37,99,235,0.35)] active:scale-[0.97] transition-all"
             >
               <Download size={15} weight="Filled" />
@@ -208,23 +211,24 @@ export default function Navbar() {
           </Link>
 
           <a
-            href="https://github.com/PinecoXZ"
+            href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setIsMenuOpen(false)}
             className="px-3.5 py-3 rounded-2xl flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.08] transition-colors"
           >
             <GithubIcon size={16} />
-            <span>GitHub (@PinecoXZ)</span>
+            <span>GitHub (BunkCalc_App)</span>
           </a>
 
           <a
-            href="/bunkcalc.apk"
-            download="BunkCalc.apk"
+            href={apkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-2 w-full bg-blue-600 hover:bg-blue-500 text-white py-3.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25 active:scale-[0.98] transition-all"
           >
             <Download size={16} weight="Filled" />
-            <span>Download APK v{APP_VERSION}</span>
+            <span>Download APK v{version}</span>
           </a>
         </div>
       )}

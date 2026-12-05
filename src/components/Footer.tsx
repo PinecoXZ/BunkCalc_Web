@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { GithubIcon } from './GithubIcon';
 import { ArrowUp, Download } from 'reicon-react';
-import { APP_VERSION } from '../constants';
+import { GITHUB_REPO_URL } from '../constants';
+import { useLatestRelease } from '../lib/useLatestRelease';
 
 export default function Footer() {
+  const { version, apkUrl, releaseUrl } = useLatestRelease();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -24,7 +26,7 @@ export default function Footer() {
                 BunkCalc
               </span>
               <span className="text-[10px] font-mono tabular-nums font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-                v{APP_VERSION}
+                v{version}
               </span>
             </div>
 
@@ -88,12 +90,23 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="/bunkcalc.apk"
-                  download="BunkCalc.apk"
+                  href={apkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-blue-500 text-blue-600 dark:text-blue-400 font-semibold transition-colors inline-flex items-center gap-1.5"
                 >
                   <Download size={14} weight="Filled" />
                   <span>Download APK</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={releaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                >
+                  Latest Release
                 </a>
               </li>
             </ul>
@@ -107,13 +120,13 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <a
-                  href="https://github.com/PinecoXZ"
+                  href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center gap-1.5"
                 >
                   <GithubIcon size={14} />
-                  <span>GitHub (@PinecoXZ)</span>
+                  <span>GitHub (BunkCalc_App)</span>
                 </a>
               </li>
               <li>
