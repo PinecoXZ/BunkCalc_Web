@@ -45,7 +45,7 @@ export default function Privacy() {
               BunkCalc is engineered with a strict <strong className="text-slate-900 dark:text-white">local-first, zero-telemetry architecture</strong>. All attendance records, class schedules, holiday managers, past attendance adjustments, personal target thresholds, and local home-screen widget summaries are stored exclusively in your device&apos;s sandboxed local storage (Android SharedPreferences via Capacitor Preferences, with salted PBKDF2-SHA256 PIN hashing and Android Auto Backup disabled).
             </p>
             <p className="mt-3 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-              We do not operate backend servers, user accounts, cloud tracking databases, or behavioral telemetry systems. Your attendance data never leaves your device. Optional app-update checks fetch public release metadata from GitHub/Vercel and can be turned off in Settings. Offline timetable and academic calendar PDF/text parsing as well as Section QR / .bunkcalc sharing run strictly on-device; optional AI image scanning sends only the uploaded timetable or calendar image or scanned pages to an external AI vision service to extract your class slots or holiday dates — no personal identifiers or attendance logs are sent.
+              Inside the Android app, we do not operate backend tracking databases or behavioral telemetry systems—your attendance data never leaves your device. Optional app-update checks fetch public release metadata from GitHub/Vercel and can be turned off in Settings. Offline timetable and academic calendar PDF/text parsing as well as Section QR / .bunkcalc sharing run strictly on-device; optional AI image scanning sends only the uploaded timetable or calendar image or scanned pages to an external AI vision service to extract your class slots or holiday dates — no personal identifiers or attendance logs are sent. This landing website uses cookieless, privacy-preserving Vercel Web Analytics solely to count aggregate page visits without cookies or personal profiles.
             </p>
           </section>
 
@@ -63,8 +63,8 @@ export default function Privacy() {
                 'Location coordinates, GPS telemetry, or IP records',
                 'Biometric templates, fingerprint geometry, or Face ID scans',
                 'Device advertising IDs, IMEI, or hardware serial identifiers',
-                'Third-party analytics (Google Analytics, Firebase, Mixpanel)',
-                'Advertising SDKs, tracking pixels, or cross-app cookies',
+                'In-app behavioral analytics (Google Analytics, Firebase, Mixpanel)',
+                'Advertising SDKs, tracking cookies, or cross-site ad pixels',
                 'Photo library scanning, contacts, or background mic/camera streaming',
                 'Institutional portal passwords or ERP login credentials',
               ].map((item, i) => (

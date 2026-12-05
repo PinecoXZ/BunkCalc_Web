@@ -8,6 +8,7 @@ import Terms from './pages/Terms';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'reicon-react';
+import { Analytics } from '@vercel/analytics/react';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -66,6 +67,7 @@ function App() {
         </Routes>
       </main>
       <Footer />
+      <Analytics />
     </div>
   );
 }

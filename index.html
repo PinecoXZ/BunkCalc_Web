@@ -4,21 +4,21 @@
     <meta charset="UTF-8" />
     <!--
       Content Security Policy for BunkCalc Landing Page.
-      - script-src 'self': Only scripts bundled with the page are allowed.
+      - script-src 'self' https://va.vercel-scripts.com: Allows bundled app scripts and Vercel Web Analytics debug script.
       - style-src 'self' 'unsafe-inline': Inline styles allowed for styling.
       - img-src 'self' data: blob:: data URIs and assets allowed.
       - media-src 'self': Local media assets.
-      - connect-src 'self' https://api.github.com: Allows fetching latest release metadata from GitHub.
+      - connect-src 'self' https://api.github.com https://va.vercel-scripts.com: Allows /api/*, /_vercel/insights/*, GitHub Releases, and Vercel Analytics.
       - object-src 'none': Prevents plugin injection attacks.
       - base-uri 'self': Prevents base hijacking.
     -->
     <meta http-equiv="Content-Security-Policy"
       content="default-src 'self';
-               script-src 'self';
+               script-src 'self' https://va.vercel-scripts.com;
                style-src 'self' 'unsafe-inline';
                img-src 'self' data: blob:;
                media-src 'self';
-               connect-src 'self' https://api.github.com;
+               connect-src 'self' https://api.github.com https://va.vercel-scripts.com;
                object-src 'none';
                base-uri 'self';" />
     <meta name="referrer" content="no-referrer-when-downgrade" />
